@@ -38,7 +38,7 @@
   "jobTitle": "Quality Assurance Engineer",
   "url": "https://portfolio-sanss.vercel.app/",
   "image": "https://portfolio-sanss.vercel.app/assets/sanskriti.webp",
-  "email": "mailto:sanskriti.acharyaaa27@gmail.com",
+  "email": "mailto:sanskritiacharya.work@gmail.com",
   "address": { "@type": "PostalAddress", "addressLocality": "Kathmandu", "addressCountry": "NP" },
   "worksFor": { "@type": "Organization", "name": "Avenue Ticketing Inc.", "url": "https://avenueticket.com" },
   "alumniOf": { "@type": "CollegeOrUniversity", "name": "King's College, Kathmandu" },
@@ -452,6 +452,16 @@ section { position: relative; z-index: 1; }
 .social .icon { width: 22px; height: 22px; }
 @media (max-width: 560px) { .contact-card { padding: 44px 20px; } .contact-cta .btn { flex: 1 1 100%; } }
 
+.toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 80;
+  transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+  display: flex; align-items: center; gap: 12px; max-width: calc(100% - 32px);
+  padding: 12px 18px; border-radius: 999px; background: rgba(74, 47, 58, .94); color: #fff; font-size: 15px;
+  box-shadow: 0 16px 30px -12px rgba(74,47,58,.5); transition: opacity 250ms var(--ease), transform 250ms var(--ease);
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.toast a { color: #F7D6DC; font-weight: 600; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
 footer { position: relative; z-index: 1; padding: 32px 0 calc(32px + env(safe-area-inset-bottom, 0px)); text-align: center; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); }
 
 /* ---------- Reveal ---------- */
@@ -540,8 +550,8 @@ footer { position: relative; z-index: 1; padding: 32px 0 calc(32px + env(safe-ar
             <a class="btn btn-primary" href="Sanskriti_Acharya_QA_Resume.pdf" download>
               <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Resume
             </a>
-            <a class="btn btn-ghost" href="mailto:sanskriti.acharyaaa27@gmail.com">
-              <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Email me
+            <a class="btn btn-ghost" href="mailto:sanskritiacharya.work@gmail.com" data-copy-email>
+              <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Say hello
             </a>
           </div>
         </div>
@@ -906,13 +916,13 @@ footer { position: relative; z-index: 1; padding: 32px 0 calc(32px + env(safe-ar
       <div class="contact-card reveal">
         <span class="eyebrow">Contact</span>
         <h2 id="contact-title">Hiring a junior QA?</h2>
-        <p>Email works best.</p>
+        <p>Email works best. Click to copy my&nbsp;address.</p>
         <div class="contact-cta">
-          <a class="btn btn-primary" href="mailto:sanskriti.acharyaaa27@gmail.com?subject=QA%20role"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Email me</a>
+          <a class="btn btn-primary" href="mailto:sanskritiacharya.work@gmail.com" data-copy-email><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Say hello</a>
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/sanskriti-acharya/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn</a>
           <a class="btn btn-ghost" href="Sanskriti_Acharya_QA_Resume.pdf" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Resume</a>
         </div>
-        <p class="email-line"><a href="mailto:sanskriti.acharyaaa27@gmail.com">sanskriti.acharyaaa27@gmail.com</a></p>
+        <p class="email-line"><a href="mailto:sanskritiacharya.work@gmail.com" data-copy-email>sanskritiacharya.work@gmail.com</a></p>
         <ul class="social">
           <li><a href="https://github.com/SanskritiAcharya" target="_blank" rel="noopener" aria-label="GitHub: SanskritiAcharya"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a></li>
           <li><a href="https://www.linkedin.com/in/sanskriti-acharya/" target="_blank" rel="noopener" aria-label="LinkedIn: Sanskriti Acharya"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
@@ -921,6 +931,8 @@ footer { position: relative; z-index: 1; padding: 32px 0 calc(32px + env(safe-ar
     </div>
   </section>
 </main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <footer>
   <p>&copy; 2026 Sanskriti Acharya · Made with 💗 &amp; ☕ in Kathmandu</p>
@@ -1014,6 +1026,19 @@ footer { position: relative; z-index: 1; padding: 32px 0 calc(32px + env(safe-ar
     Sound.breeze((dy / dt) * .012);
     lastY = scrollY; lastT = now;
   }, { passive: true });
+
+  /* ---------------- "Say hello": copy the email instead of relying on mailto ---------------- */
+  const EMAIL = 'sanskritiacharya.work@gmail.com';
+  const toast = $('#toast'); let toastT;
+  const showToast = html => { toast.innerHTML = html; toast.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('show'), 5000); };
+  document.querySelectorAll('[data-copy-email]').forEach(a => a.addEventListener('click', async e => {
+    if (!navigator.clipboard || !window.isSecureContext) return;   // fall back to the mailto link
+    e.preventDefault();
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      showToast(`<span>Email copied</span><a href="https://mail.google.com/mail/?view=cm&amp;to=${EMAIL}" target="_blank" rel="noopener">Open Gmail</a>`);
+    } catch { location.href = 'mailto:' + EMAIL; }
+  }));
 
   /* ---------------- Background petals ---------------- */
   if (!reduce) {
@@ -1218,7 +1243,7 @@ footer { position: relative; z-index: 1; padding: 32px 0 calc(32px + env(safe-ar
       const z = .55 + Math.random() * .65;
       return { x: any ? Math.random() * W : -20 - Math.random() * 60, y: Math.random() * H, vx: 0, vy: 0, z,
         r: Math.random() * 6.28, vr: (Math.random() - .5) * .03, s: (6 + Math.random() * 7) * z,
-        f: Math.random() * 6.28, a: .3 + .5 * z, c: (Math.random() * COLORS.length) | 0 };
+        f: Math.random() * 6.28, a: .14 + .3 * z, c: (Math.random() * COLORS.length) | 0 };
     };
     function resize() {
       const r = host.getBoundingClientRect();
@@ -1227,7 +1252,7 @@ footer { position: relative; z-index: 1; padding: 32px 0 calc(32px + env(safe-ar
       dpr = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       alloc();
-      const n = Math.round(Math.min(90, Math.max(26, W * H / 4200)));
+      const n = Math.round(Math.min(60, Math.max(18, W * H / 6500)));
       if (first) parts = [];
       while (parts.length < n) parts.push(spawn(true));
       parts.length = n;
@@ -1245,7 +1270,7 @@ footer { position: relative; z-index: 1; padding: 32px 0 calc(32px + env(safe-ar
     host.addEventListener('pointerleave', () => { px = py = null; });
 
     function render() {
-      const data = img.data, maxA = W < 600 ? .34 : .55;
+      const data = img.data, maxA = W < 600 ? .24 : .4;
       for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
         const k = IX(i + 1, j + 1), a1 = 1 - Math.exp(-d1[k] * 1.1), a2 = 1 - Math.exp(-d2[k] * 1.1), sum = a1 + a2 + 1e-6;
         const o = (j * NX + i) * 4;
