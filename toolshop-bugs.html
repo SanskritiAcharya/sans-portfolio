@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Toolshop bug reports · Sanskriti Acharya</title>
+<meta name="description" content="Four bugs Sanskriti Acharya found on the Toolshop practice store while building a Playwright test suite, with steps to reproduce and evidence.">
+<link rel="canonical" href="https://portfolio-sanss.vercel.app/toolshop-bugs.html">
+<meta name="theme-color" content="#FDF6F0">
+<meta property="og:title" content="Toolshop bug reports · Sanskriti Acharya">
+<meta property="og:description" content="Four bugs found on a practice store while learning Playwright, with steps and evidence.">
+<meta property="og:image" content="https://portfolio-sanss.vercel.app/og-image.jpg">
+<link rel="icon" type="image/png" href="favicon2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rose: #E8B4B8; --cream: #FDF6F0; --ink: #84586A; --ink-deep: #6E4757; --charcoal: #4A4A4A; --muted: #625A5D;
+  --pink: #FCE7F3; --line: rgba(155, 107, 125, .18); --shadow: 0 12px 32px -14px rgba(155, 107, 125, .32);
+  --serif: "Playfair Display", Georgia, serif; --sans: "Inter", system-ui, sans-serif; --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 17px/1.65 var(--sans); color: var(--charcoal); background: var(--cream); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--serif); line-height: 1.15; margin: 0; text-wrap: balance; }
+p, li, td, figcaption { text-wrap: pretty; }
+p { margin: 0; }
+a { color: var(--ink); }
+img { max-width: 100%; display: block; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 8px; }
+.wrap { width: min(860px, 100% - 40px); margin-inline: auto; }
+header { padding: calc(28px + env(safe-area-inset-top, 0px)) 0 0; }
+.back { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; text-decoration: none; padding: 8px 14px; margin-left: -14px; border-radius: 999px; transition: transform 220ms var(--ease), background-color 200ms; touch-action: manipulation; }
+.back svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) and (pointer: fine) { .back:hover { transform: scale(1.05); background: var(--pink); } .btn:hover { transform: scale(1.06); background: var(--ink-deep); } }
+.back:active { transform: scale(.96); }
+.intro { padding: 40px 0 24px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.intro h1 { font-size: clamp(36px, 6vw, 54px); margin: 10px 0 14px; }
+.intro p { color: var(--muted); font-size: 18px; max-width: 640px; }
+.summary { margin-top: 26px; display: grid; gap: 8px; padding: 0; list-style: none; }
+.summary a { display: grid; grid-template-columns: auto auto 1fr; gap: 12px; align-items: baseline; text-decoration: none; color: var(--charcoal); padding: 10px 14px; border-radius: 12px; background: rgba(255,255,255,.6); border: 1px solid var(--line); transition: transform 220ms var(--ease); }
+@media (hover: hover) and (pointer: fine) { .summary a:hover { transform: scale(1.015); } }
+code, .id { font: 600 12px var(--mono); color: var(--ink-deep); background: var(--pink); padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+.sev { font: 600 12px var(--mono); color: var(--muted); }
+.bug { background: #fff; border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow); margin: 28px 0; overflow: hidden; scroll-margin-top: 20px; }
+.bug-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 26px; background: var(--pink); border-bottom: 1px dashed rgba(155,107,125,.35); font: 600 12px var(--mono); color: var(--ink-deep); }
+.pill { padding: 3px 10px; border-radius: 999px; background: #fff; border: 1px solid rgba(155,107,125,.3); }
+.bug-body { padding: 26px; display: grid; gap: 18px; }
+.bug h2 { font-size: clamp(24px, 3.4vw, 30px); }
+.label { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+ol.steps { margin: 0; padding-left: 22px; display: grid; gap: 4px; }
+pre { margin: 8px 0 0; padding: 14px 16px; background: #FFF8F9; border: 1px solid rgba(155,107,125,.25); border-radius: 12px; font: 13px/1.6 var(--mono); color: #5A4A50; white-space: pre-wrap; word-break: break-word; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+th { font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: #FFF8F9; }
+tr:last-child td { border-bottom: 0; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.shots.one { grid-template-columns: 1fr; max-width: 420px; }
+figure { margin: 0; border: 1px solid rgba(155,107,125,.2); border-radius: 12px; overflow: hidden; background: #fff; }
+figcaption { font-size: 13px; color: var(--muted); padding: 8px 12px; border-top: 1px solid var(--line); }
+.note { font-size: 15px; color: var(--muted); border-left: 3px solid var(--rose); padding-left: 14px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 24px; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; transition: transform 220ms var(--ease), background-color 200ms; }
+.btn:active { transform: scale(.95); }
+footer { padding: 32px 0 calc(40px + env(safe-area-inset-bottom, 0px)); text-align: center; color: var(--muted); font-size: 14px; }
+@media (max-width: 640px) { .bug-body { padding: 20px; } .bug-top { padding: 12px 20px; } .shots { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="back" href="./#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg> Back to portfolio</a>
+</header>
+
+<main class="wrap">
+  <section class="intro" aria-labelledby="title">
+    <span class="eyebrow">Toolshop QA Automation</span>
+    <h1 id="title">Toolshop bug reports</h1>
+    <p>Found on <a href="https://practicesoftwaretesting.com" target="_blank" rel="noopener">practicesoftwaretesting.com</a> (v2.5, built 2026-11-26) while building my Playwright suite. Each bug has a regression test marked as expected to fail until it's&nbsp;fixed.</p>
+    <ul class="summary" aria-label="Bugs on this page">
+      <li><a href="#ts-bug-01"><span class="id">TS-BUG-01</span><span class="sev">High</span><span>Rejected order still shows "Payment was&nbsp;successful"</span></a></li>
+      <li><a href="#ts-bug-02"><span class="id">TS-BUG-02</span><span class="sev">High</span><span>Real addresses are rejected at&nbsp;checkout</span></a></li>
+      <li><a href="#ts-bug-03"><span class="id">TS-BUG-03</span><span class="sev">Medium</span><span>Show-password button has no accessible&nbsp;name</span></a></li>
+      <li><a href="#ts-bug-04"><span class="id">TS-BUG-04</span><span class="sev">High</span><span>Typed address is overwritten by a late&nbsp;lookup</span></a></li>
+    </ul>
+  </section>
+
+  <article class="bug" id="ts-bug-01" aria-labelledby="b1">
+    <div class="bug-top"><span>TS-BUG-01</span><span class="pill">High · Open</span></div>
+    <div class="bug-body">
+      <h2 id="b1">Rejected order shows "Payment was successful" and no&nbsp;error</h2>
+      <p><span class="label">Environment</span><br>Chrome 147 (desktop), Toolshop v2.5, signed in as the demo&nbsp;customer.</p>
+      <div><p class="label">Steps</p>
+        <ol class="steps">
+          <li>Add any product to the cart and open the&nbsp;cart.</li>
+          <li>Proceed, sign in, and continue to Billing&nbsp;Address.</li>
+          <li>Choose Nepal, postcode 44600, house number&nbsp;12.</li>
+          <li>Correct the auto-filled street, city and state to Durbar Marg, Kathmandu,&nbsp;Bagmati.</li>
+          <li>Choose Cash on Delivery and click Confirm. "Payment was successful"&nbsp;appears.</li>
+          <li>Click Confirm again to place the&nbsp;order.</li>
+        </ol>
+      </div>
+      <p><span class="label">Expected</span><br>The order is placed. If the address is rejected, the shopper sees an error saying what to&nbsp;fix.</p>
+      <div><p><span class="label">Actual</span><br>Nothing visible happens and further clicks do nothing. In DevTools › Network, <code>POST /invoices</code> returns 422, and the error never reaches the&nbsp;page:</p>
+        <pre>{"billing_country":["The billing_country does not match the entered address. The city does not belong to the selected country."]}</pre>
+      </div>
+      <div class="shots">
+        <figure><img src="assets/TS-BUG-01-1-real-address.webp" width="960" height="600" loading="lazy" alt="Billing form filled with a real Kathmandu address."><figcaption>Real address entered</figcaption></figure>
+        <figure><img src="assets/TS-BUG-01-2-stuck-after-confirm.webp" width="960" height="600" loading="lazy" alt="Payment step stuck on 'Payment was successful' after the order was rejected."><figcaption>Stuck after Confirm</figcaption></figure>
+      </div>
+      <p class="note">Two problems in one: the silent error handling (this bug) and the validation rule itself (TS-BUG-02). Fixing only TS-BUG-02 would still leave every other 422 from this endpoint&nbsp;silent.</p>
+    </div>
+  </article>
+
+  <article class="bug" id="ts-bug-02" aria-labelledby="b2">
+    <div class="bug-top"><span>TS-BUG-02</span><span class="pill">High · Open</span></div>
+    <div class="bug-body">
+      <h2 id="b2">Real addresses are rejected at checkout; only placeholder values&nbsp;pass</h2>
+      <p><span class="label">Environment</span><br>API at api.practicesoftwaretesting.com, checked with Postman, curl and&nbsp;Playwright.</p>
+      <div><p class="label">Steps</p>
+        <ol class="steps">
+          <li>Log in with <code>POST /users/login</code> and create a cart with one&nbsp;product.</li>
+          <li>Send <code>POST /invoices</code> with a real address, for&nbsp;example:</li>
+        </ol>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Addresses tested">
+        <table>
+          <thead><tr><th scope="col">Country</th><th scope="col">City</th><th scope="col">Postcode</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><td>NP</td><td>Kathmandu</td><td>44600</td><td>422</td></tr>
+            <tr><td>AT</td><td>Vienna</td><td>1010</td><td>422</td></tr>
+            <tr><td>DE</td><td>Berlin</td><td>10115</td><td>422</td></tr>
+            <tr><td>US</td><td>New York</td><td>10001</td><td>422</td></tr>
+            <tr><td>IN</td><td>Mumbai</td><td>400001</td><td>422</td></tr>
+            <tr><td>NL</td><td>Amsterdam</td><td>1012 AB</td><td>422</td></tr>
+            <tr><td>NP</td><td>Ritaville (made up by the&nbsp;lookup)</td><td>44600</td><td>Passes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><span class="label">Expected</span><br>Real, correctly spelled addresses are&nbsp;accepted.</p>
+      <p><span class="label">Actual</span><br>The order is only accepted when street, city and state match the invented values from <code>GET /postcode-lookup</code>, like Gorczany Terrace, Ritaville, Rhode Island for a Nepal&nbsp;postcode.</p>
+      <p class="note">Guess for the developer: address validation compares against the lookup's fixture data instead of a real place&nbsp;list.</p>
+    </div>
+  </article>
+
+  <article class="bug" id="ts-bug-03" aria-labelledby="b3">
+    <div class="bug-top"><span>TS-BUG-03</span><span class="pill">Medium · Open</span></div>
+    <div class="bug-body">
+      <h2 id="b3">Show-password button has no accessible&nbsp;name</h2>
+      <p><span class="label">Where</span><br>Sign-in and registration pages. WCAG 2.1, 4.1.2 Name, Role, Value (axe rule <code>button-name</code>).</p>
+      <div><p class="label">Steps</p>
+        <ol class="steps">
+          <li>Open the Sign in&nbsp;page.</li>
+          <li>Run an axe scan, or tab to the eye icon with VoiceOver or&nbsp;NVDA.</li>
+        </ol>
+      </div>
+      <p><span class="label">Expected</span><br>The button is announced as "Show&nbsp;password".</p>
+      <div><p><span class="label">Actual</span><br>It's announced only as "button". The icon inside is <code>aria-hidden</code>, so the button has no name at&nbsp;all.</p>
+        <pre>&lt;button type="button" class="btn btn-outline-secondary"&gt;&lt;fa-icon&gt;&lt;svg aria-hidden="true" data-icon="eye" …&gt;&lt;/svg&gt;&lt;/fa-icon&gt;&lt;/button&gt;</pre>
+      </div>
+      <div class="shots one">
+        <figure><img src="assets/TS-BUG-03-show-password-button.webp" width="492" height="246" loading="lazy" alt="Password field with an eye icon button that has no label."><figcaption>The unnamed eye button</figcaption></figure>
+      </div>
+      <p class="note">Suggested fix: add <code>aria-label="Show password"</code> and switch it to "Hide password" when&nbsp;toggled.</p>
+    </div>
+  </article>
+
+  <article class="bug" id="ts-bug-04" aria-labelledby="b4">
+    <div class="bug-top"><span>TS-BUG-04</span><span class="pill">High · Open</span></div>
+    <div class="bug-body">
+      <h2 id="b4">The address the shopper typed is overwritten by a late&nbsp;auto-fill</h2>
+      <p><span class="label">Reproducibility</span><br>Every time when both fields change and the network is a little slow (Slow 4G in DevTools, or a 1.5 s delay in the&nbsp;test).</p>
+      <div><p class="label">Steps</p>
+        <ol class="steps">
+          <li>Add a product, proceed, sign in and go to Billing&nbsp;Address.</li>
+          <li>Choose Nepal, type postcode 44600 and house number&nbsp;12.</li>
+          <li>When the auto-fill appears, correct it to Durbar Marg, Kathmandu,&nbsp;Bagmati.</li>
+          <li>Wait about two seconds without touching&nbsp;anything.</li>
+        </ol>
+      </div>
+      <p><span class="label">Expected</span><br>The address the shopper typed&nbsp;stays.</p>
+      <p><span class="label">Actual</span><br>The fields switch back to Gorczany Terrace, Ritaville, Rhode Island. If the shopper continues, the order is saved with that invented&nbsp;address.</p>
+      <div class="shots">
+        <figure><img src="assets/TS-BUG-04-1-typed-real-address.webp" width="960" height="540" loading="lazy" alt="Billing form right after typing the real address."><figcaption>Just typed</figcaption></figure>
+        <figure><img src="assets/TS-BUG-04-2-overwritten-2s-later.webp" width="960" height="540" loading="lazy" alt="The same form two seconds later, overwritten with invented values."><figcaption>Two seconds later</figcaption></figure>
+      </div>
+      <p class="note">Why: changing both the postcode and the house number sends two identical <code>GET /postcode-lookup</code> requests. The second one lands later and overwrites the fields. Suggested fix: debounce the lookup and never overwrite a field the user has&nbsp;edited.</p>
+    </div>
+  </article>
+
+  <p style="text-align:center;margin:40px 0 0"><a class="btn" href="./#projects">Back to portfolio</a></p>
+</main>
+<footer><p>&copy; 2026 Sanskriti Acharya</p></footer>
+</body>
+</html>

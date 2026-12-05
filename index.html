@@ -86,6 +86,8 @@ img { max-width: 100%; display: block; }
 a { color: var(--ink); }
 h1, h2, h3, h4 { font-family: var(--serif); color: var(--charcoal); line-height: 1.15; margin: 0; }
 p { margin: 0; }
+p, li, dd, dt, figcaption, .lede, span { text-wrap: pretty; }
+h1, h2, h3, h4 { text-wrap: balance; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 .icon { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .icon-fill { fill: currentColor; stroke: none; }
@@ -106,12 +108,13 @@ section { position: relative; z-index: 1; }
 .section-head h2 { font-size: clamp(34px, 5vw, 48px); margin-top: 8px; }
 
 /* ---------- Clickables: one shared hover/press language ---------- */
-.btn, .nav-links a, .icon-btn, .text-link, .social a, .car-btn, .car-dot, .logo {
+.btn, .nav-links a, .icon-btn, .text-link, .social a, .car-dot, .logo, .sound-btn {
   transition: transform 220ms var(--ease), background-color 200ms, color 200ms, box-shadow 220ms, border-color 200ms;
 }
 .text-link, .logo { display: inline-flex; }
 @media (hover: hover) and (pointer: fine) {
-  .btn:hover, .icon-btn:hover, .car-btn:hover, .social a:hover { transform: scale(1.06); }
+  .btn:hover, .icon-btn:hover, .social a:hover { transform: scale(1.06); }
+  .sound-btn:hover { transform: scale(1.12); opacity: 1; color: var(--ink); }
   .nav-links a:hover, .text-link:hover, .logo:hover { transform: scale(1.05); }
   .car-dot:hover { transform: scale(1.25); }
   .btn-primary:hover { background: var(--ink-deep); box-shadow: 0 14px 26px -10px rgba(132, 88, 106, .7); }
@@ -120,7 +123,7 @@ section { position: relative; z-index: 1; }
   .social a:hover { color: var(--ink); background: #fff; }
   .proj:hover { transform: scale(1.02); box-shadow: var(--shadow); border-color: rgba(155,107,125,.35); }
 }
-.btn:active, .icon-btn:active, .car-btn:active, .social a:active { transform: scale(.95); }
+.btn:active, .icon-btn:active, .social a:active, .sound-btn:active { transform: scale(.92); }
 .text-link:active, .nav-links a:active { transform: scale(.97); }
 .proj:active { transform: scale(.99); }
 
@@ -157,6 +160,8 @@ section { position: relative; z-index: 1; }
 .nav-links a { color: var(--charcoal); text-decoration: none; display: inline-block; }
 .nav-links a.btn { display: inline-flex; min-height: 40px; padding: 8px 20px; font-size: 14px; color: #fff; }
 .menu-btn { display: none; border-radius: 14px; }
+.sound-btn { width: 34px; height: 34px; border: 0; background: none; padding: 0; display: inline-grid; place-items: center; color: var(--muted); opacity: .55; cursor: pointer; border-radius: 50%; }
+.sound-btn .icon { width: 17px; height: 17px; }
 @media (max-width: 760px) {
   .menu-btn { display: inline-grid; }
   .nav-links {
@@ -231,13 +236,11 @@ section { position: relative; z-index: 1; }
 .slide h2 { font-size: clamp(24px, 3vw, 32px); margin-top: 8px; }
 .slide p { color: var(--muted); margin-top: 10px; max-width: 440px; }
 .slide .text-link { margin-top: 16px; }
-.spot-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding: 0 6px; }
-.car-dots { display: flex; gap: 4px; }
+.spot-bar { display: flex; justify-content: center; margin-top: 12px; }
+.car-dots { display: flex; gap: 0; }
 .car-dot { width: 24px; height: 24px; border: 0; background: none; padding: 0; cursor: pointer; display: grid; place-items: center; }
-.car-dot::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: rgba(155,107,125,.3); transition: width 300ms var(--ease), background-color 300ms; }
-.car-dot[aria-current="true"]::before { width: 22px; background: var(--ink); }
-.car-ctrls { display: flex; gap: 8px; }
-.car-btn { width: 40px; height: 40px; }
+.car-dot::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: rgba(155,107,125,.22); transition: width 400ms var(--ease), background-color 400ms; }
+.car-dot[aria-current="true"]::before { width: 16px; background: rgba(132,88,106,.55); }
 
 .ticket { justify-self: center; display: flex; width: min(340px, 100%); filter: drop-shadow(0 16px 24px rgba(110,71,87,.22)); rotate: -4deg; }
 .ticket-main { flex: 1; background: linear-gradient(135deg, #F6C9D0, #E8B4B8); border-radius: 16px 0 0 16px; padding: 20px 22px; color: var(--ink-deep); }
@@ -262,10 +265,11 @@ section { position: relative; z-index: 1; }
 .rosette { justify-self: center; width: 170px; height: 170px; }
 
 @media (max-width: 760px) {
-  .slide { grid-template-columns: 1fr; padding: 26px 22px; gap: 22px; align-content: start; }
-  .car-ctrls .nav-arrow { display: none; }
+  .slide { grid-template-columns: 1fr; padding: 26px 22px; gap: 22px; align-content: center; }
+  .slide-award { text-align: center; justify-items: center; }
+  .slide-award p { margin-inline: auto; }
   .ticket { rotate: -2deg; }
-  .rosette { width: 120px; height: 120px; justify-self: start; }
+  .rosette { width: 130px; height: 130px; justify-self: center; }
   .term { font-size: 12.5px; }
 }
 
@@ -276,6 +280,7 @@ section { position: relative; z-index: 1; }
   background: linear-gradient(120deg, #FFFBF9, #FDF0F2); border: 1px solid var(--line); border-radius: 28px; padding: 40px 44px;
 }
 .now canvas.flow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.now canvas.dye { position: absolute; inset: -4%; width: 108%; height: 108%; z-index: -2; filter: blur(7px); }
 .now h2 { font-size: 32px; }
 .now > div > p { color: var(--muted); margin-top: 6px; }
 .now-list { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -297,6 +302,12 @@ section { position: relative; z-index: 1; }
 .bug h3 { font-size: 22px; }
 .bug dl { margin: 0; display: grid; gap: 12px; font-size: 15.5px; }
 .bug dl > div { display: grid; grid-template-columns: 76px 1fr; gap: 10px; }
+@media (min-width: 961px) {
+  .bug dl { gap: 14px; }
+  .bug dl > div { display: block; }
+  .bug dt { line-height: 1.6; margin-bottom: 2px; }
+  .bug h3 { min-height: 2.3em; }
+}
 .bug dt { font: 600 11px/2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .bug dd { margin: 0; }
 .bug-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); display: flex; gap: 8px; align-items: flex-start; }
@@ -343,7 +354,7 @@ section { position: relative; z-index: 1; }
 .tint-blue { background: #E8EEFA; color: #3B5694; }
 .tint-amber { background: #FBF0DF; color: #8A5A16; }
 .tint-purple { background: #F1E8F7; color: #6A4589; }
-@media (max-width: 760px) { .grid-projects { grid-template-columns: 1fr; } .proj { padding: 22px 20px; } }
+@media (max-width: 760px) { .grid-projects { grid-template-columns: 1fr; } .proj { padding: 22px 20px; } .proj h3 { font-size: 21px; } }
 
 .text-link { align-items: center; gap: 6px; font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: rgba(132,88,106,.35); text-underline-offset: 4px; transform-origin: left center; }
 .text-link .icon { width: 15px; height: 15px; }
@@ -402,10 +413,9 @@ section { position: relative; z-index: 1; }
 .loop { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 22px; color: var(--muted); font-size: 15px; }
 .loop svg { width: 18px; height: 18px; color: var(--ink); }
 @media (max-width: 900px) {
-  .flow-row { grid-template-columns: 1fr; max-width: 520px; }
+  .flow-row { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; }
   .arrow { height: 40px; }
   .arrow svg { rotate: 90deg; }
-  .loop { justify-content: flex-start; }
 }
 
 /* ---------- Skills ---------- */
@@ -497,7 +507,7 @@ footer { position: relative; z-index: 1; padding: 32px 0 calc(32px + env(safe-ar
       <li><a href="#contact">Contact</a></li>
       <li><a class="btn btn-primary" href="Sanskriti_Acharya_QA_Resume.pdf" download>Resume</a></li>
     </ul>
-    <button class="icon-btn" id="sound-btn" type="button" aria-pressed="true">
+    <button class="sound-btn" id="sound-btn" type="button" aria-pressed="true">
       <svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg>
       <span class="sr-only">Sound effects</span>
     </button>
@@ -582,7 +592,7 @@ footer { position: relative; z-index: 1; padding: 32px 0 calc(32px + env(safe-ar
             </div>
           </div>
 
-          <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+          <div class="slide slide-award" role="group" aria-roledescription="slide" aria-label="4 of 4">
             <div>
               <span class="eyebrow">Award</span>
               <h2>Chairman's Choice Award</h2>
@@ -605,14 +615,7 @@ footer { position: relative; z-index: 1; padding: 32px 0 calc(32px + env(safe-ar
             </div>
           </div>
         </div>
-        <div class="spot-bar">
-          <div class="car-dots" id="car-dots"></div>
-          <div class="car-ctrls">
-            <button class="icon-btn car-btn" id="car-pause" type="button"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr-only">Pause highlights</span></button>
-            <button class="icon-btn car-btn nav-arrow" id="car-prev" type="button"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg><span class="sr-only">Previous highlight</span></button>
-            <button class="icon-btn car-btn nav-arrow" id="car-next" type="button"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg><span class="sr-only">Next highlight</span></button>
-          </div>
-        </div>
+        <div class="spot-bar"><div class="car-dots" id="car-dots"></div></div>
       </div>
     </div>
   </section>
@@ -645,9 +648,9 @@ footer { position: relative; z-index: 1; padding: 32px 0 calc(32px + env(safe-ar
           <div class="bug-body">
             <h3>Promo code used past its limit</h3>
             <dl>
-              <div><dt>Steps</dt><dd>One use left on a promo code. Buy on web and iOS at the same moment.</dd></div>
+              <div><dt>Steps</dt><dd>Promo code with one use left. Buy on web and iOS at the same&nbsp;moment.</dd></div>
               <div><dt>Expected</dt><dd>One order gets the discount.</dd></div>
-              <div><dt>Actual</dt><dd>Both do.</dd></div>
+              <div><dt>Actual</dt><dd>Both orders get it, so the code goes over its&nbsp;limit.</dd></div>
             </dl>
             <p class="bug-foot"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Reported, then retested the server fix.</p>
           </div>
@@ -657,9 +660,9 @@ footer { position: relative; z-index: 1; padding: 32px 0 calc(32px + env(safe-ar
           <div class="bug-body">
             <h3>Success message, no order</h3>
             <dl>
-              <div><dt>Steps</dt><dd>Check out with a real Kathmandu address, cash on delivery.</dd></div>
-              <div><dt>Expected</dt><dd>An order, or an error saying what's wrong.</dd></div>
-              <div><dt>Actual</dt><dd>The API returns 422. The page still says "Payment was successful".</dd></div>
+              <div><dt>Steps</dt><dd>Check out with a real Kathmandu address and cash on&nbsp;delivery.</dd></div>
+              <div><dt>Expected</dt><dd>An order, or an error saying what's&nbsp;wrong.</dd></div>
+              <div><dt>Actual</dt><dd>The API says 422. The page says "Payment was&nbsp;successful".</dd></div>
             </dl>
             <p class="bug-foot"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Spotted in DevTools › Network.</p>
           </div>
@@ -669,11 +672,11 @@ footer { position: relative; z-index: 1; padding: 32px 0 calc(32px + env(safe-ar
           <div class="bug-body">
             <h3>Typed address gets overwritten</h3>
             <dl>
-              <div><dt>Steps</dt><dd>Correct the auto-filled address. Wait two seconds.</dd></div>
-              <div><dt>Expected</dt><dd>Your address stays.</dd></div>
-              <div><dt>Actual</dt><dd>A late lookup swaps it back to fake data.</dd></div>
+              <div><dt>Steps</dt><dd>Fix the auto-filled address to the real one, then wait two&nbsp;seconds.</dd></div>
+              <div><dt>Expected</dt><dd>The address you typed&nbsp;stays.</dd></div>
+              <div><dt>Actual</dt><dd>A late lookup swaps it back to fake&nbsp;data.</dd></div>
             </dl>
-            <p class="bug-foot"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Caught when a test passed that shouldn't have.</p>
+            <p class="bug-foot"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Caught by a test that passed when it shouldn't&nbsp;have.</p>
           </div>
         </article>
       </div>
@@ -690,7 +693,7 @@ footer { position: relative; z-index: 1; padding: 32px 0 calc(32px + env(safe-ar
       <article class="feature reveal" aria-labelledby="toolshop-title">
         <div class="feature-text">
           <span class="tagline">Learning project</span>
-          <h3 id="toolshop-title">Toolshop QA Automation</h3>
+          <h3 id="toolshop-title">Toolshop QA&nbsp;Automation</h3>
           <p class="feature-sub">Playwright · TypeScript · GitHub Actions</p>
           <p class="desc">My first automation project. It tests <a href="https://practicesoftwaretesting.com" target="_blank" rel="noopener">practicesoftwaretesting.com</a>, a demo shop made for testers. API checks, UI tests, checkout with all 5 payment methods, and accessibility scans on Chrome, Firefox, Safari and phones.</p>
           <ol class="found" aria-label="Bugs found">
@@ -703,7 +706,7 @@ footer { position: relative; z-index: 1; padding: 32px 0 calc(32px + env(safe-ar
             <a class="btn btn-primary" href="https://github.com/SanskritiAcharya/qa-automation-toolshop" target="_blank" rel="noopener">
               <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Repo
             </a>
-            <a class="btn btn-ghost" href="https://github.com/SanskritiAcharya/qa-automation-toolshop/blob/main/docs/BUG_REPORTS.md" target="_blank" rel="noopener">Bug reports</a>
+            <a class="btn btn-ghost" href="toolshop-bugs.html">Bug reports</a>
           </div>
         </div>
         <div class="feature-media">
@@ -795,11 +798,11 @@ footer { position: relative; z-index: 1; padding: 32px 0 calc(32px + env(safe-ar
             </div>
             <span class="when">Apr – Jun 2026</span>
           </div>
-          <p class="role-summary">Built and tested <a href="https://github.com/Arjabi04/Appian-A" target="_blank" rel="noopener">Appian</a>, a full-stack WordPress app.</p>
+          <p class="role-summary">Developed and tested <a href="https://github.com/Arjabi04/Appian-A" target="_blank" rel="noopener">Appian</a>, a full-stack WordPress&nbsp;app.</p>
           <ul class="hl three">
-            <li><span class="ic" aria-hidden="true"><svg class="icon"><use href="#i-search"/></svg></span><div><b>Testing</b><span>Manual and functional, front to back.</span></div></li>
-            <li><span class="ic" aria-hidden="true"><svg class="icon"><use href="#i-bug"/></svg></span><div><b>Defects</b><span>Wrote reports and checked fixes with the devs.</span></div></li>
-            <li><span class="ic" aria-hidden="true"><svg class="icon"><use href="#i-team"/></svg></span><div><b>Agile</b><span>Sprint planning, stand-ups, reviews, retros.</span></div></li>
+            <li><span class="ic" aria-hidden="true"><svg class="icon"><use href="#i-code"/></svg></span><div><b>Development</b><span>Frontend and backend features in WordPress and&nbsp;PHP.</span></div></li>
+            <li><span class="ic" aria-hidden="true"><svg class="icon"><use href="#i-bug"/></svg></span><div><b>Quality</b><span>End-to-end checks, defect reports and fix&nbsp;reviews.</span></div></li>
+            <li><span class="ic" aria-hidden="true"><svg class="icon"><use href="#i-team"/></svg></span><div><b>Agile</b><span>Sprint planning, stand-ups, reviews and&nbsp;retros.</span></div></li>
           </ul>
         </li>
       </ol>
@@ -1046,111 +1049,201 @@ footer { position: relative; z-index: 1; padding: 32px 0 calc(32px + env(safe-ar
     .catch(() => {});
 
   /* ---------------- Spotlight carousel ---------------- */
-  const track = $('#spot-track'), slides = [...track.children], dotsBox = $('#car-dots'), pauseBtn = $('#car-pause');
-  let idx = 0, hoverPause = false, userPause = reduce, inView = false;
+  const track = $('#spot-track'), slides = [...track.children], dotsBox = $('#car-dots');
+  let idx = 0, hoverPause = false, pauseUntil = 0, inView = false;
   const dots = slides.map((s, i) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'car-dot';
     b.setAttribute('aria-label', `Show highlight ${i + 1} of ${slides.length}`);
-    b.addEventListener('click', () => go(i));
+    b.addEventListener('click', () => { go(i); pauseUntil = performance.now() + 8000; });
     dotsBox.appendChild(b); return b;
   });
   const paint = () => dots.forEach((d, i) => d.setAttribute('aria-current', String(i === idx)));
   function go(i) { idx = (i + slides.length) % slides.length; track.scrollTo({ left: idx * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); paint(); }
   let st;
   track.addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(() => { idx = Math.round(track.scrollLeft / track.clientWidth); paint(); }, 80); }, { passive: true });
-  $('#car-prev').addEventListener('click', () => go(idx - 1));
-  $('#car-next').addEventListener('click', () => go(idx + 1));
-  const paintPause = () => {
-    pauseBtn.querySelector('use').setAttribute('href', userPause ? '#i-play' : '#i-pause');
-    pauseBtn.querySelector('.sr-only').textContent = userPause ? 'Play highlights' : 'Pause highlights';
-  };
-  pauseBtn.addEventListener('click', () => { userPause = !userPause; paintPause(); });
   const spot = $('.spot');
   spot.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hoverPause = true; });
   spot.addEventListener('pointerleave', () => { hoverPause = false; });
   spot.addEventListener('focusin', () => { hoverPause = true; });
   spot.addEventListener('focusout', () => { hoverPause = false; });
-  track.addEventListener('touchstart', () => { userPause = true; paintPause(); }, { passive: true });
+  track.addEventListener('touchstart', () => { pauseUntil = performance.now() + 8000; }, { passive: true });
   new IntersectionObserver(([e]) => { inView = e.isIntersecting; }).observe(spot);
-  setInterval(() => { if (!userPause && !hoverPause && inView && !document.hidden) go(idx + 1); }, 6000);
-  paint(); paintPause();
+  if (!reduce) setInterval(() => { if (!hoverPause && inView && !document.hidden && performance.now() > pauseUntil) go(idx + 1); }, 4000);
+  paint();
 
-  /* ---------------- Currently Blooming: petals riding a flow field ---------------- */
-  (function petalFlow(host) {
+  /* ---------------- Currently Blooming: a small stable-fluids sim with pink dye, petals ride the flow ---------------- */
+  (function bloomFluid(host) {
+    const dye = document.createElement('canvas'); dye.className = 'dye'; dye.setAttribute('aria-hidden', 'true');
     const cv = document.createElement('canvas'); cv.className = 'flow'; cv.setAttribute('aria-hidden', 'true');
-    host.prepend(cv);
-    const g = cv.getContext('2d');
-    const COLORS = ['#E8B4B8', '#F2C4CB', '#D99AA6', '#F7D6DC', '#C98B9B'];
+    host.prepend(cv); host.prepend(dye);
+    const g = cv.getContext('2d'), dg = dye.getContext('2d');
+    const COLORS = ['#E8B4B8', '#F2C4CB', '#D99AA6', '#F7D6DC', '#C98B9B', '#F4CDBF'];
     const sprites = COLORS.map(c => {
       const s = document.createElement('canvas'); s.width = s.height = 64;
       const x = s.getContext('2d'); x.translate(32, 32);
-      const grad = x.createLinearGradient(0, -26, 0, 26); grad.addColorStop(0, c); grad.addColorStop(1, '#fff5f6');
+      const grad = x.createLinearGradient(0, -26, 0, 26); grad.addColorStop(0, c); grad.addColorStop(1, '#fff6f7');
       x.fillStyle = grad;
       x.beginPath(); x.moveTo(0, -24); x.bezierCurveTo(20, -22, 22, 6, 0, 27); x.bezierCurveTo(-22, 6, -20, -22, 0, -24); x.fill();
       x.globalCompositeOperation = 'destination-out';
       x.beginPath(); x.moveTo(-6, -26); x.lineTo(0, -17); x.lineTo(6, -26); x.fill();
       x.globalCompositeOperation = 'source-over';
-      x.strokeStyle = 'rgba(255,255,255,.5)'; x.lineWidth = 1.4;
+      x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 1.4;
       x.beginPath(); x.moveTo(0, -14); x.quadraticCurveTo(2, 4, 0, 21); x.stroke();
       return s;
     });
-    const CELL = 26;
-    let W = 0, H = 0, dpr = 1, cols = 0, rows = 0, U = new Float32Array(1), V = new Float32Array(1), parts = [], t = 0, last = 0, raf = 0, visible = false;
 
-    const spawn = any => ({
-      x: any ? Math.random() * W : -30 - Math.random() * 80, y: Math.random() * H, vx: 0, vy: 0,
-      r: Math.random() * 6.28, vr: (Math.random() - .5) * .03, s: 6 + Math.random() * 9,
-      f: Math.random() * 6.28, a: .35 + Math.random() * .4, c: (Math.random() * COLORS.length) | 0
-    });
+    let NX = 0, NY = 0, RW = 0, u, v, u0, v0, d1, d2, tmp, pr, dv, cu, img;
+    let W = 0, H = 0, dpr = 1, cw = 1, ch = 1, parts = [], t = 0, last = 0, raf = 0, visible = false;
+    let nextGust = 1, gustT = -1, gustY = .5;
+    const IX = (i, j) => i + RW * j;
+
+    function alloc() {
+      NX = Math.max(40, Math.min(110, Math.round(W / 11))); NY = Math.max(14, Math.round(NX * H / W));
+      RW = NX + 2;
+      const S = RW * (NY + 2);
+      [u, v, u0, v0, d1, d2, tmp, pr, dv, cu] = Array.from({ length: 10 }, () => new Float32Array(S));
+      dye.width = NX; dye.height = NY; img = dg.createImageData(NX, NY);
+      cw = W / NX; ch = H / NY;
+    }
+    function bnd(b, x) {
+      for (let i = 1; i <= NX; i++) {
+        x[IX(i, 0)] = b === 2 ? -x[IX(i, 1)] : x[IX(i, 1)];
+        x[IX(i, NY + 1)] = b === 2 ? -x[IX(i, NY)] : x[IX(i, NY)];
+      }
+      for (let j = 0; j <= NY + 1; j++) { x[IX(0, j)] = x[IX(1, j)]; x[IX(NX + 1, j)] = x[IX(NX, j)]; }
+    }
+    function project() {
+      for (let j = 1; j <= NY; j++) for (let i = 1; i <= NX; i++) {
+        const k = IX(i, j);
+        dv[k] = -.5 * (u[k + 1] - u[k - 1] + v[k + RW] - v[k - RW]); pr[k] = 0;
+      }
+      bnd(0, dv); bnd(0, pr);
+      for (let it = 0; it < 16; it++) {
+        for (let j = 1; j <= NY; j++) for (let i = 1; i <= NX; i++) {
+          const k = IX(i, j);
+          pr[k] = (dv[k] + pr[k - 1] + pr[k + 1] + pr[k - RW] + pr[k + RW]) / 4;
+        }
+        bnd(0, pr);
+      }
+      for (let j = 1; j <= NY; j++) for (let i = 1; i <= NX; i++) {
+        const k = IX(i, j);
+        u[k] -= .5 * (pr[k + 1] - pr[k - 1]); v[k] -= .5 * (pr[k + RW] - pr[k - RW]);
+      }
+      bnd(1, u); bnd(2, v);
+    }
+    function advect(b, d, d0, uu, vv, dt) {
+      for (let j = 1; j <= NY; j++) for (let i = 1; i <= NX; i++) {
+        const k = IX(i, j);
+        let x = i - dt * uu[k], y = j - dt * vv[k];
+        x = Math.max(.5, Math.min(NX + .5, x)); y = Math.max(.5, Math.min(NY + .5, y));
+        const i0 = x | 0, j0 = y | 0, s1 = x - i0, t1 = y - j0;
+        d[k] = (1 - s1) * ((1 - t1) * d0[IX(i0, j0)] + t1 * d0[IX(i0, j0 + 1)]) + s1 * ((1 - t1) * d0[IX(i0 + 1, j0)] + t1 * d0[IX(i0 + 1, j0 + 1)]);
+      }
+      bnd(b, d);
+    }
+    function splat(cx, cy, r, fu, fv, a1, a2) {
+      const R = Math.ceil(r * 2.2);
+      for (let j = Math.max(1, (cy - R) | 0); j <= Math.min(NY, (cy + R) | 0); j++)
+        for (let i = Math.max(1, (cx - R) | 0); i <= Math.min(NX, (cx + R) | 0); i++) {
+          const w = Math.exp(-((i - cx) ** 2 + (j - cy) ** 2) / (r * r)), k = IX(i, j);
+          u[k] += fu * w; v[k] += fv * w; d1[k] += a1 * w; d2[k] += a2 * w;
+        }
+    }
+    function vorticity(dt) {
+      for (let j = 1; j <= NY; j++) for (let i = 1; i <= NX; i++) {
+        const k = IX(i, j); cu[k] = .5 * ((v[k + 1] - v[k - 1]) - (u[k + RW] - u[k - RW]));
+      }
+      const eps = .14 * dt;
+      for (let j = 2; j < NY; j++) for (let i = 2; i < NX; i++) {
+        const k = IX(i, j);
+        const nx = .5 * (Math.abs(cu[k + 1]) - Math.abs(cu[k - 1])), ny = .5 * (Math.abs(cu[k + RW]) - Math.abs(cu[k - RW]));
+        const len = Math.hypot(nx, ny) + 1e-5;
+        u[k] += eps * (ny / len) * cu[k]; v[k] -= eps * (nx / len) * cu[k];
+      }
+    }
+    function sim(dt) {
+      t += dt / 60;
+      // steady, wavy inflow from the left edge
+      for (let j = 1; j <= NY; j++) {
+        const target = .7 + .3 * Math.sin(j * .32 - t * 1.4);
+        for (let i = 1; i <= 2; i++) { const k = IX(i, j); u[k] += (target - u[k]) * .25 * dt; }
+      }
+      // two wandering ink sources
+      splat(2.5, (Math.sin(t * .41) * .38 + .5) * NY, NY * .09, .06 * dt, Math.sin(t * 1.9) * .12 * dt, .06 * dt, 0);
+      splat(2.5, (Math.cos(t * .33 + 1.7) * .38 + .5) * NY, NY * .08, .06 * dt, Math.cos(t * 1.5) * .12 * dt, 0, .055 * dt);
+      splat(NX * (.35 + .25 * Math.sin(t * .23)), (Math.sin(t * .51 + 3) * .4 + .5) * NY, NY * .07, Math.cos(t * .7) * .05 * dt, Math.sin(t * .9) * .08 * dt, .012 * dt, .01 * dt);
+      // a gust every few seconds that sweeps a wave of colour across
+      if (t > nextGust) { gustT = 0; nextGust = t + 4 + Math.random() * 2.5; gustY = .25 + Math.random() * .5; }
+      if (gustT >= 0) {
+        gustT += dt / 60;
+        const a = Math.sin(Math.min(1, gustT / 1.1) * Math.PI);
+        for (let j = 1; j <= NY; j++) {
+          const yy = j / NY, w = Math.exp(-(((yy - gustY) / .32) ** 2));
+          for (let i = 1; i <= 4; i++) {
+            const k = IX(i, j);
+            u[k] += a * w * .3 * dt; v[k] += a * w * Math.sin(yy * 10 + t * 5) * .12 * dt; d1[k] += a * w * .09 * dt;
+          }
+        }
+        if (gustT > 1.1) gustT = -1;
+      }
+      u0.set(u); v0.set(v);
+      advect(1, u, u0, u0, v0, dt); advect(2, v, v0, u0, v0, dt);
+      vorticity(dt);
+      const damp = Math.pow(.996, dt);
+      for (let k = 0; k < u.length; k++) { u[k] *= damp; v[k] *= damp; }
+      project();
+      tmp.set(d1); advect(0, d1, tmp, u, v, dt);
+      tmp.set(d2); advect(0, d2, tmp, u, v, dt);
+      const fade = Math.pow(W < 600 ? .985 : .991, dt);
+      for (let k = 0; k < d1.length; k++) { d1[k] *= fade; d2[k] *= fade; }
+    }
+    function sampleVel(x, y) {
+      const gx = Math.max(.5, Math.min(NX + .5, x / cw + .5)), gy = Math.max(.5, Math.min(NY + .5, y / ch + .5));
+      const i0 = gx | 0, j0 = gy | 0, s1 = gx - i0, t1 = gy - j0;
+      const bl = (F) => (1 - s1) * ((1 - t1) * F[IX(i0, j0)] + t1 * F[IX(i0, j0 + 1)]) + s1 * ((1 - t1) * F[IX(i0 + 1, j0)] + t1 * F[IX(i0 + 1, j0 + 1)]);
+      return [bl(u) * cw, bl(v) * ch];
+    }
+    const spawn = any => {
+      const z = .55 + Math.random() * .65;
+      return { x: any ? Math.random() * W : -20 - Math.random() * 60, y: Math.random() * H, vx: 0, vy: 0, z,
+        r: Math.random() * 6.28, vr: (Math.random() - .5) * .03, s: (6 + Math.random() * 7) * z,
+        f: Math.random() * 6.28, a: .3 + .5 * z, c: (Math.random() * COLORS.length) | 0 };
+    };
     function resize() {
       const r = host.getBoundingClientRect();
       if (!r.width || !r.height) return;
+      const first = !W;
       dpr = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      cols = Math.ceil(W / CELL) + 2; rows = Math.ceil(H / CELL) + 2;
-      U = new Float32Array(cols * rows); V = new Float32Array(cols * rows);
-      const n = Math.round(Math.min(120, Math.max(30, W * H / 2600)));
+      alloc();
+      const n = Math.round(Math.min(90, Math.max(26, W * H / 4200)));
+      if (first) parts = [];
       while (parts.length < n) parts.push(spawn(true));
       parts.length = n;
+      for (let k = 0; k < 260; k++) sim(1);  // warm up so the first frame already has colour
     }
-    // stream function gives a divergence-free swirl; a gust band sweeps left to right like a wave
-    const psi = (x, y) => Math.sin(x * .009 + t * .35) * Math.cos(y * .016 - t * .25) * 38 + Math.sin((x + y) * .006 - t * .45) * 26;
-    function baseFlow(x, y) {
-      const h = 2;
-      const cu = (psi(x, y + h) - psi(x, y - h)) / (2 * h);
-      const cvv = -(psi(x + h, y) - psi(x - h, y)) / (2 * h);
-      const band = Math.max(150, W * .22), span = W + band * 2;
-      const gx = ((t * 95) % span) - band, d = (x - gx) / band, gust = Math.exp(-d * d);
-      return [.45 + cu * .7 + gust * 2.8, cvv * .7 + Math.sin(x * .014 - t * 2.2) * gust * 1.3];
-    }
-    function sample(F, x, y) {
-      const gx = x / CELL + 1, gy = y / CELL + 1;
-      const i = Math.max(0, Math.min(cols - 2, gx | 0)), j = Math.max(0, Math.min(rows - 2, gy | 0));
-      const fx = Math.min(1, Math.max(0, gx - i)), fy = Math.min(1, Math.max(0, gy - j));
-      const k = j * cols + i;
-      return (F[k] * (1 - fx) + F[k + 1] * fx) * (1 - fy) + (F[k + cols] * (1 - fx) + F[k + cols + 1] * fx) * fy;
-    }
-    // moving the pointer stirs the field
     let px = null, py = null;
     host.addEventListener('pointermove', e => {
       const r = host.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-      if (px !== null && cols) {
-        const dx = x - px, dy = y - py, ci = x / CELL + 1, cj = y / CELL + 1, R = 3;
-        for (let j = Math.max(0, (cj - R) | 0); j <= Math.min(rows - 1, (cj + R) | 0); j++)
-          for (let i = Math.max(0, (ci - R) | 0); i <= Math.min(cols - 1, (ci + R) | 0); i++) {
-            const w = Math.exp(-((i - ci) ** 2 + (j - cj) ** 2) / 3);
-            U[j * cols + i] += dx * .22 * w; V[j * cols + i] += dy * .22 * w;
-          }
+      if (px !== null && NX) {
+        const dx = x - px, dy = y - py;
+        splat(x / cw + .5, y / ch + .5, 2.2, dx / cw * .5, dy / ch * .5, Math.min(.35, Math.hypot(dx, dy) * .01), 0);
       }
       px = x; py = y;
     }, { passive: true });
     host.addEventListener('pointerleave', () => { px = py = null; });
 
-    function draw(trails) {
-      g.setTransform(1, 0, 0, 1, 0, 0);
-      if (trails) { g.globalCompositeOperation = 'destination-out'; g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(0, 0, cv.width, cv.height); g.globalCompositeOperation = 'source-over'; }
-      else g.clearRect(0, 0, cv.width, cv.height);
+    function render() {
+      const data = img.data, maxA = W < 600 ? .34 : .55;
+      for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
+        const k = IX(i + 1, j + 1), a1 = 1 - Math.exp(-d1[k] * 1.1), a2 = 1 - Math.exp(-d2[k] * 1.1), sum = a1 + a2 + 1e-6;
+        const o = (j * NX + i) * 4;
+        data[o] = (a1 * 228 + a2 * 245) / sum; data[o + 1] = (a1 * 140 + a2 * 184) / sum; data[o + 2] = (a1 * 164 + a2 * 172) / sum;
+        data[o + 3] = Math.min(maxA, (a1 + a2) * .55) * 255;
+      }
+      dg.putImageData(img, 0, 0);
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height);
       for (const p of parts) {
         g.globalAlpha = p.a;
         const c = Math.cos(p.r) * dpr, s = Math.sin(p.r) * dpr, fl = .35 + .65 * Math.abs(Math.cos(p.f));
@@ -1160,24 +1253,24 @@ footer { position: relative; z-index: 1; padding: 32px 0 calc(32px + env(safe-ar
       g.globalAlpha = 1;
     }
     function step(now) {
-      const dt = Math.min(2.5, (now - last) / 16.67 || 1); last = now; t += dt / 60;
-      for (let k = 0; k < U.length; k++) { U[k] *= .955; V[k] *= .955; }
+      const dt = Math.min(2.5, (now - last) / 16.67 || 1); last = now;
+      sim(dt);
       for (const p of parts) {
-        const [bu, bv] = baseFlow(p.x, p.y);
-        const tu = bu + sample(U, p.x, p.y), tv = bv + sample(V, p.x, p.y);
-        p.vx += (tu - p.vx) * .07 * dt; p.vy += (tv - p.vy) * .07 * dt;
+        const [fu, fv] = sampleVel(p.x, p.y);
+        p.vx += (fu * .55 * p.z + .55 * p.z - p.vx) * .08 * dt;
+        p.vy += (fv * .8 * p.z + .05 - p.vy) * .08 * dt;
         p.x += p.vx * dt; p.y += p.vy * dt;
-        p.r += (p.vr + p.vy * .006) * dt; p.f += (.04 + Math.abs(p.vx) * .015) * dt;
+        p.r += (p.vr + p.vy * .01) * dt; p.f += (.035 + Math.abs(p.vx) * .012) * dt;
         if (p.x > W + 30) Object.assign(p, spawn(false));
-        else if (p.x < -120) p.x = W + 20;
+        else if (p.x < -90) p.x = W + 20;
         if (p.y < -30) p.y = H + 25; else if (p.y > H + 30) p.y = -25;
       }
-      draw(true);
+      render();
       raf = visible ? requestAnimationFrame(step) : 0;
     }
     resize();
-    if (reduce) { draw(false); new ResizeObserver(() => { resize(); draw(false); }).observe(host); return; }
-    new ResizeObserver(resize).observe(host);
+    if (reduce) { render(); new ResizeObserver(() => { resize(); render(); }).observe(host); return; }
+    let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(resize, 120); }).observe(host);
     const kick = () => { if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
     new IntersectionObserver(([e]) => { visible = e.isIntersecting && !document.hidden; kick(); }).observe(host);
     document.addEventListener('visibilitychange', () => {
