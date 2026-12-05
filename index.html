@@ -1,435 +1,901 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sanskriti Acharya</title>
-    <link rel="icon" type="image/png" href="favicon2.png">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'dusty-rose': '#E8B4B8',
-                        'blush-cream': '#FDF6F0',
-                        'deep-mauve': '#9B6B7D',
-                        'charcoal': '#4A4A4A',
-                        'soft-pink': '#FCE7F3',
-                    },
-                    fontFamily: {
-                        serif: ['"Playfair Display"', 'serif'],
-                        sans: ['"Inter"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #FDF6F0;
-            color: #4A4A4A;
-            overflow-x: hidden;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sanskriti Acharya · QA Engineer</title>
+<meta name="description" content="Sanskriti Acharya is a QA engineer in Kathmandu who tests payments, permissions and race conditions on a live ticketing platform. Strong in manual and exploratory testing, now learning Playwright automation. Open to junior QA roles.">
+<link rel="canonical" href="https://portfolio-sanss.vercel.app/">
+<meta name="theme-color" content="#FDF6F0">
+<meta name="color-scheme" content="light">
+<meta name="author" content="Sanskriti Acharya">
 
-        /* Petal Animation */
-        .petal {
-            position: fixed;
-            top: -10%;
-            z-index: 0;
-            pointer-events: none;
-            animation-name: fall, sway;
-            animation-timing-function: linear, ease-in-out;
-            animation-iteration-count: infinite, infinite;
-            opacity: 0.6;
-        }
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://portfolio-sanss.vercel.app/">
+<meta property="og:title" content="Sanskriti Acharya · QA Engineer">
+<meta property="og:description" content="I find the bugs so users don't have to. Manual and exploratory QA on payments, permissions and race conditions, now learning Playwright automation.">
+<meta property="og:image" content="https://portfolio-sanss.vercel.app/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sanskriti Acharya, QA Engineer: I find the bugs so users don't have to.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sanskriti Acharya · QA Engineer">
+<meta name="twitter:description" content="Manual and exploratory QA on payments, permissions and race conditions, now learning Playwright automation.">
+<meta name="twitter:image" content="https://portfolio-sanss.vercel.app/og-image.jpg">
 
-        @keyframes fall {
-            0% { top: -10%; }
-            100% { top: 110%; }
-        }
+<link rel="icon" type="image/png" href="favicon2.png">
+<link rel="apple-touch-icon" href="favicon2.png">
+<link rel="preload" as="image" href="assets/sanskriti.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 
-        @keyframes sway {
-            0% { transform: translateX(0px) rotate(0deg); }
-            50% { transform: translateX(40px) rotate(45deg); }
-            100% { transform: translateX(0px) rotate(90deg); }
-        }
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Sanskriti Acharya",
+  "jobTitle": "Quality Assurance Engineer",
+  "url": "https://portfolio-sanss.vercel.app/",
+  "image": "https://portfolio-sanss.vercel.app/assets/sanskriti.webp",
+  "email": "mailto:sanskriti.acharyaaa27@gmail.com",
+  "address": { "@type": "PostalAddress", "addressLocality": "Kathmandu", "addressCountry": "NP" },
+  "worksFor": { "@type": "Organization", "name": "Avenue Ticketing Inc." },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "King's College, Kathmandu" },
+  "knowsLanguage": ["Nepali", "English", "Hindi"],
+  "sameAs": ["https://www.linkedin.com/in/sanskriti-acharya/", "https://github.com/SanskritiAcharya"]
+}
+</script>
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #FDF6F0;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #E8B4B8;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #9B6B7D;
-        }
+<script>document.documentElement.classList.add('js')</script>
 
-        .glass-card {
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.5);
-        }
+<style>
+:root {
+  --rose: #E8B4B8;
+  --cream: #FDF6F0;
+  --mauve: #9B6B7D;      /* decorative only */
+  --ink: #84586A;        /* mauve, darkened for AA text contrast */
+  --ink-deep: #6E4757;
+  --charcoal: #4A4A4A;
+  --muted: #625A5D;
+  --pink: #FCE7F3;
+  --line: rgba(155, 107, 125, .18);
+  --card: rgba(255, 255, 255, .72);
+  --shadow: 0 10px 30px -12px rgba(155, 107, 125, .28);
+  --radius: 24px;
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
 
-        .hover-lift {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .hover-lift:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px -5px rgba(155, 107, 125, 0.15);
-        }
-    </style>
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--charcoal);
+  background: var(--cream);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--ink); }
+h1, h2, h3 { font-family: var(--serif); color: var(--charcoal); line-height: 1.15; margin: 0; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; }
+.icon { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icon-fill { fill: currentColor; stroke: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+a, button { touch-action: manipulation; }
+button, .btn, .chip { -webkit-user-select: none; user-select: none; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+
+.skip {
+  position: absolute; left: 16px; top: -100px; z-index: 100;
+  background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; text-decoration: none; font-weight: 600;
+}
+.skip:focus { top: 12px; }
+
+.wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+section { position: relative; z-index: 1; }
+.section { padding: 96px 0; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink);
+}
+.section-head { max-width: 680px; margin-bottom: 48px; }
+.section-head h2 { font-size: clamp(34px, 5vw, 48px); margin: 10px 0 14px; }
+.section-head p { color: var(--muted); font-size: 18px; }
+
+/* ---------- Petals (kept from the original theme, toned down) ---------- */
+#petals { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.petal {
+  position: absolute; top: -40px; opacity: .5;
+  animation: fall linear infinite, sway ease-in-out infinite alternate;
+}
+.petal svg { width: 100%; height: 100%; fill: var(--rose); }
+@keyframes fall { to { transform: translateY(calc(100vh + 80px)); } }
+@keyframes sway { from { margin-left: 0; rotate: 0deg; } to { margin-left: 40px; rotate: 60deg; } }
+@media (prefers-reduced-motion: reduce) { #petals { display: none; } }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 12px 26px; border-radius: 999px;
+  font: 600 16px/1.2 var(--sans); text-decoration: none; cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 140ms var(--ease), background-color 200ms, box-shadow 200ms, border-color 200ms;
+}
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--ink); color: #fff; box-shadow: 0 10px 18px -8px rgba(132, 88, 106, .55); }
+.btn-ghost { background: #fff; color: var(--ink); border-color: rgba(132, 88, 106, .28); }
+.btn .icon { width: 18px; height: 18px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover { background: var(--ink-deep); box-shadow: 0 14px 24px -10px rgba(132, 88, 106, .7); }
+  .btn-ghost:hover { background: var(--pink); border-color: var(--ink); }
+  .nav-links a:hover { color: var(--ink); }
+  .lift:hover { translate: 0 -4px; box-shadow: var(--shadow); }
+  .text-link:hover { text-decoration-thickness: 2px; }
+  .social a:hover { color: var(--ink); background: #fff; }
+}
+
+/* ---------- Nav ---------- */
+.nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  padding-top: env(safe-area-inset-top, 0px);
+  transition: background-color 250ms, box-shadow 250ms, backdrop-filter 250ms;
+}
+.nav.scrolled { background: rgba(253, 246, 240, .86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--line); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.logo { font: 700 26px var(--serif); color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
+.logo span { color: var(--rose); }
+.nav-links { display: flex; align-items: center; gap: 30px; list-style: none; font-size: 15px; font-weight: 500; }
+.nav-links a { color: var(--charcoal); text-decoration: none; transition: color 200ms; }
+.nav-links .btn { min-height: 40px; padding: 8px 18px; font-size: 14px; color: #fff; }
+.menu-btn {
+  display: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line);
+  background: rgba(255,255,255,.7); color: var(--ink); cursor: pointer; align-items: center; justify-content: center;
+}
+.menu-btn .icon { width: 22px; height: 22px; }
+.menu-btn:active { transform: scale(.95); }
+
+@media (max-width: 860px) {
+  .menu-btn { display: inline-flex; }
+  .nav-links {
+    position: absolute; top: calc(68px + env(safe-area-inset-top, 0px)); left: 12px; right: 12px;
+    flex-direction: column; align-items: stretch; gap: 0; padding: 10px;
+    background: rgba(253, 246, 240, .97); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow);
+    opacity: 0; transform: translateY(-8px); visibility: hidden;
+    transition: opacity 200ms var(--ease), transform 200ms var(--ease), visibility 0s 200ms;
+  }
+  .nav.open .nav-links { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+  .nav.open { background: rgba(253, 246, 240, .95); }
+  .nav-links a { display: block; padding: 14px 16px; border-radius: 12px; font-size: 17px; }
+  .nav-links a:active { background: var(--pink); }
+  .nav-links a.btn { display: flex; margin-top: 6px; min-height: 48px; font-size: 16px; }
+}
+
+/* ---------- Hero ---------- */
+.hero { padding: calc(130px + env(safe-area-inset-top, 0px)) 0 72px; }
+@media (min-width: 900px) { .hero { min-height: 100svh; display: flex; align-items: center; padding-bottom: 64px; } }
+.hero-grid { display: grid; grid-template-columns: 1.4fr .8fr; gap: 64px; align-items: center; }
+.pill {
+  display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px; border-radius: 999px;
+  background: rgba(255,255,255,.7); border: 1px solid rgba(232,180,184,.6);
+  font-size: 13px; font-weight: 600; color: var(--ink); letter-spacing: .02em;
+}
+.dot { position: relative; width: 9px; height: 9px; border-radius: 50%; background: #2F8F55; flex: none; }
+.dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #2F8F55; animation: ping 2s var(--ease) infinite; }
+@keyframes ping { 75%, 100% { transform: scale(2.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .dot::after { animation: none; } }
+.hero h1 { font-size: clamp(40px, 5.6vw, 70px); letter-spacing: -.02em; margin: 22px 0 22px; }
+.hero h1 em {
+  font-style: italic; color: var(--ink);
+  background: linear-gradient(transparent 62%, rgba(232,180,184,.55) 62%, rgba(232,180,184,.55) 92%, transparent 92%);
+  padding: 0 .06em;
+}
+.lede { font-size: 19px; color: var(--muted); max-width: 590px; }
+.lede strong { color: var(--charcoal); font-weight: 600; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+
+.portrait { position: relative; width: min(340px, 78vw); aspect-ratio: 1; margin-inline: auto; }
+.portrait::before {
+  content: ""; position: absolute; inset: -14%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(232,180,184,.6), rgba(232,180,184,.25) 70%, rgba(232,180,184,0));
+}
+.portrait img { position: relative; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 6px solid #fff; box-shadow: 0 30px 60px -25px rgba(155,107,125,.55); }
+.badge {
+  position: absolute; right: -6%; bottom: 8%; display: flex; align-items: center; gap: 12px;
+  padding: 12px 18px; border-radius: 18px; background: rgba(255,255,255,.94);
+  border: 1px solid rgba(232,180,184,.45); box-shadow: var(--shadow);
+}
+.badge small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.badge b { font-size: 15px; color: var(--charcoal); }
+
+.stats { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 56px; }
+.stat { background: var(--card); border: 1px solid rgba(255,255,255,.7); border-radius: 20px; padding: 18px 20px; box-shadow: 0 1px 0 var(--line); }
+.stat b { display: block; font: 700 32px/1.1 var(--serif); color: var(--ink); }
+.stat span { display: block; font-size: 14px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+.stats-note { grid-column: 1 / -1; font-size: 13px; color: var(--muted); margin-top: -2px; }
+
+@media (max-width: 899px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero-media { order: -1; }
+  .hero { padding-top: calc(100px + env(safe-area-inset-top, 0px)); padding-bottom: 56px; }
+  .hero-grid { gap: 28px; }
+  .portrait { width: min(176px, 48vw); margin-inline: 0; }
+  .badge { display: none; }
+  .hero h1 { margin-top: 18px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .hero h1 { font-size: 40px; }
+  .lede { font-size: 17px; }
+  .hero-cta .btn { flex: 1 1 100%; }
+  .stat b { font-size: 28px; }
+}
+
+/* ---------- Currently ---------- */
+.now {
+  display: grid; grid-template-columns: 1fr 1.6fr; gap: 32px; align-items: center;
+  background: rgba(255,255,255,.55); border: 1px solid var(--line); border-radius: 28px; padding: 36px 40px;
+}
+.now h2 { font-size: 30px; }
+.now > div > p { color: var(--muted); margin-top: 6px; }
+.now-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; list-style: none; }
+.now-list li { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+.now-list small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.now-list b { display: block; font-weight: 600; font-size: 15px; line-height: 1.4; margin-top: 4px; }
+.now-list span { font-size: 22px; line-height: 1; }
+@media (max-width: 860px) { .now { grid-template-columns: 1fr; padding: 28px 22px; } .now-list { grid-template-columns: 1fr; } }
+
+/* ---------- Bug spotlight ---------- */
+.bugs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.bug {
+  display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; transition: translate 300ms var(--ease), box-shadow 300ms;
+}
+.bug-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 22px; background: var(--pink); border-bottom: 1px dashed rgba(155,107,125,.35); font: 600 12px/1.3 var(--mono); color: var(--ink-deep); }
+.sev { padding: 3px 9px; border-radius: 999px; background: #fff; border: 1px solid rgba(155,107,125,.3); }
+.bug-body { padding: 22px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+.bug h3 { font-size: 22px; }
+.bug dl { margin: 0; display: grid; gap: 10px; font-size: 15px; }
+.bug dt { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.bug dd { margin: 2px 0 0; }
+.bug-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); display: flex; gap: 8px; align-items: flex-start; }
+.bug-foot .icon { color: #2F8F55; margin-top: 4px; }
+@media (max-width: 960px) { .bugs { grid-template-columns: 1fr; max-width: 640px; } }
+
+/* ---------- Experience timeline ---------- */
+.timeline { position: relative; list-style: none; display: grid; gap: 28px; padding-left: 36px; }
+.timeline::before { content: ""; position: absolute; left: 9px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(var(--rose), rgba(232,180,184,.15)); }
+.role { position: relative; background: var(--card); border: 1px solid rgba(255,255,255,.75); box-shadow: 0 1px 0 var(--line); border-radius: var(--radius); padding: 30px 32px; }
+.role::before { content: ""; position: absolute; left: -35px; top: 34px; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 4px solid var(--rose); }
+.role.current::before { border-color: var(--ink); background: var(--pink); }
+.role-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; align-items: baseline; }
+.role h3 { font-size: 26px; }
+.role .org { font-weight: 600; color: var(--ink); margin-top: 4px; }
+.role .meta { font-size: 14px; color: var(--muted); }
+.when { font: 600 13px var(--mono); color: var(--ink-deep); background: var(--pink); padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
+.role-summary { margin: 16px 0 14px; font-size: 17px; }
+.role ul:not(.tags) { list-style: none; display: grid; gap: 9px; }
+.role ul:not(.tags) li { position: relative; padding-left: 22px; }
+.role ul:not(.tags) li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 8px; height: 8px; border-radius: 2px; background: var(--rose); transform: rotate(45deg); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin-top: 18px; }
+.tags li, .chip { font-size: 13px; padding: 5px 12px; border-radius: 999px; background: #F6EEF0; color: #5A4A50; border: 1px solid rgba(155,107,125,.14); }
+.edu { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 28px; padding-left: 36px; }
+.mini { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 22px 24px; display: flex; gap: 16px; align-items: flex-start; }
+.mini .ic { width: 44px; height: 44px; border-radius: 14px; background: var(--pink); color: var(--ink); display: grid; place-items: center; flex: none; }
+.mini .ic .icon { width: 22px; height: 22px; }
+.mini h3 { font-size: 19px; }
+.mini p { font-size: 15px; color: var(--muted); margin-top: 4px; }
+@media (max-width: 720px) {
+  .timeline, .edu { padding-left: 26px; }
+  .timeline::before { left: 5px; }
+  .role { padding: 24px 20px; }
+  .role::before { left: -29px; }
+  .role h3 { font-size: 22px; }
+  .edu { grid-template-columns: 1fr; }
+}
+
+/* ---------- Process ---------- */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; list-style: none; counter-reset: step; }
+.step { position: relative; background: var(--card); border: 1px solid rgba(255,255,255,.8); box-shadow: 0 1px 0 var(--line); border-radius: var(--radius); padding: 26px 24px; transition: translate 300ms var(--ease), box-shadow 300ms; }
+.step-n { font: 600 13px var(--mono); color: var(--ink); }
+.step h3 { font-size: 22px; margin: 10px 0 10px; }
+.step p { font-size: 15.5px; color: var(--muted); }
+.step .ic { width: 46px; height: 46px; border-radius: 14px; background: var(--pink); color: var(--ink); display: grid; place-items: center; margin-bottom: 16px; }
+.step .ic .icon { width: 22px; height: 22px; }
+.ai-note { margin-top: 22px; display: flex; gap: 14px; align-items: flex-start; padding: 18px 22px; border-radius: 18px; border: 1px dashed rgba(155,107,125,.4); background: rgba(255,255,255,.5); font-size: 15.5px; color: var(--muted); }
+.ai-note .icon { color: var(--ink); width: 22px; height: 22px; margin-top: 2px; }
+.ai-note strong { color: var(--charcoal); }
+@media (max-width: 960px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+
+/* ---------- Projects ---------- */
+.feature { display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: #fff; border: 1px solid var(--line); border-radius: 28px; overflow: hidden; box-shadow: var(--shadow); }
+.feature-text { padding: 40px; }
+.feature-text h3 { font-size: clamp(28px, 3.4vw, 36px); margin: 10px 0 6px; }
+.feature-sub { color: var(--muted); font-size: 15px; }
+.feature-text > p.desc { margin-top: 18px; }
+.found { margin-top: 22px; }
+.found h4 { margin: 0 0 10px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.found ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; counter-reset: b; }
+.found li { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: baseline; font-size: 15.5px; }
+.found code { font: 600 12px var(--mono); color: var(--ink-deep); background: var(--pink); padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+.feature-facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px; font-size: 14.5px; color: var(--muted); list-style: none; }
+.feature-facts b { color: var(--charcoal); }
+.feature-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.feature-media { background: linear-gradient(160deg, #FBEFF2, #F4E4EA); padding: 32px; display: flex; flex-direction: column; gap: 16px; justify-content: center; }
+.shot { margin: 0; background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid rgba(155,107,125,.2); box-shadow: 0 16px 30px -18px rgba(110,71,87,.5); }
+.shot img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+.shot figcaption { font-size: 13px; padding: 10px 14px; color: var(--muted); border-top: 1px solid var(--line); }
+.shot figcaption b { color: var(--charcoal); font-family: var(--mono); font-size: 12px; }
+.shot-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.shot-pair img { aspect-ratio: 4 / 3; }
+.learning-flag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-deep); background: var(--pink); padding: 4px 12px; border-radius: 999px; }
+@media (max-width: 560px) { .feature-links .btn { flex: 1 1 100%; } }
+@media (max-width: 960px) { .feature { grid-template-columns: 1fr; } .feature-text { padding: 28px 22px; } .feature-media { padding: 22px; } }
+
+.grid-projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 26px; }
+.proj { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; transition: translate 300ms var(--ease), box-shadow 300ms; }
+.proj-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.proj .ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; }
+.proj .ic .icon { width: 24px; height: 24px; }
+.kind { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.proj h3 { font-size: 24px; }
+.proj .sub { font-size: 14.5px; color: var(--muted); margin-top: 2px; }
+.proj p.desc { margin-top: 12px; font-size: 16px; }
+.proj .tags { margin-top: 16px; }
+.proj .text-link { margin-top: auto; padding-top: 18px; }
+.text-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: rgba(132,88,106,.35); text-underline-offset: 4px; }
+.text-link .icon { width: 15px; height: 15px; }
+.tint-green { background: #E7F4EC; color: #2C6B47; }
+.tint-blue { background: #E8EEFA; color: #3B5694; }
+.tint-amber { background: #FBF0DF; color: #8A5A16; }
+.tint-purple { background: #F1E8F7; color: #6A4589; }
+@media (max-width: 760px) { .grid-projects { grid-template-columns: 1fr; } .proj { padding: 24px 20px; } }
+
+/* ---------- Skills ---------- */
+.skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.skill { background: var(--card); border: 1px solid rgba(255,255,255,.8); box-shadow: 0 1px 0 var(--line); border-radius: var(--radius); padding: 24px; }
+.skill h3 { font-size: 20px; display: flex; align-items: center; gap: 10px; }
+.skill h3 .icon { color: var(--ink); width: 20px; height: 20px; }
+.skill p.note { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.skill .tags { margin-top: 14px; }
+.skill.learning { background: #fff; border: 1px dashed rgba(155,107,125,.45); }
+@media (max-width: 960px) { .skills { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .skills { grid-template-columns: 1fr; } }
+
+/* ---------- Contact ---------- */
+.contact-card {
+  text-align: center; background: linear-gradient(150deg, #fff 0%, #FBEFF2 100%);
+  border: 1px solid var(--line); border-radius: 32px; padding: 64px 32px; box-shadow: var(--shadow);
+}
+.contact-card h2 { font-size: clamp(34px, 5vw, 52px); margin: 12px 0 16px; }
+.contact-card > p { color: var(--muted); font-size: 18px; max-width: 580px; margin: 0 auto; }
+.contact-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 32px; }
+.contact-card > .email-line { margin-top: 22px; font-size: 15px; color: var(--muted); }
+.email-line a { font-weight: 600; word-break: break-all; }
+.social { display: flex; justify-content: center; gap: 10px; list-style: none; margin-top: 22px; }
+.social a { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: var(--muted); transition: color 200ms, background-color 200ms; }
+.social a:active { background: #fff; }
+.social .icon { width: 22px; height: 22px; }
+@media (max-width: 560px) { .contact-card { padding: 44px 20px; } .contact-cta .btn { flex: 1 1 100%; } }
+
+footer { position: relative; z-index: 1; padding: 32px 0 calc(32px + env(safe-area-inset-bottom, 0px)); text-align: center; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); }
+
+/* ---------- Reveal motion ---------- */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 700ms var(--ease), transform 700ms var(--ease), translate 300ms var(--ease), box-shadow 300ms; }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
+
+@media (max-width: 720px) { .section { padding: 72px 0; } .section-head { margin-bottom: 32px; } .wrap { width: min(1120px, 100% - 36px); } }
+</style>
 </head>
-<body class="font-sans antialiased relative">
+<body>
 
-    <!-- Falling Petals Container -->
-    <div id="petals-container"></div>
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L10 14M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><rect x="7" y="8" width="10" height="12" rx="5"/><path d="M9 8V6a3 3 0 0 1 6 0v2M3 13h4m10 0h4M4 7l3 2m13-2-3 2M4 19l3-2m13 2-3-2M12 11v9"/></symbol>
+  <symbol id="i-retest" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-4M4 4v4h4M4 13a8 8 0 0 0 14.9 4M20 20v-4h-4"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></symbol>
+  <symbol id="i-api" viewBox="0 0 24 24"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="18" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-2-2 8-8M14.7 6.3 13 4.6a4 4 0 0 0-5.6 5.6l1.7 1.7L3 18l3 3 6.1-6.1"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></symbol>
+  <symbol id="i-recycle" viewBox="0 0 24 24"><path d="M7 19H4.8a1.8 1.8 0 0 1-1.6-2.7L5.6 12M17 19h2.2a1.8 1.8 0 0 0 1.6-2.7l-1.2-2.1M10 4.6l1-1.7a1.8 1.8 0 0 1 3.1 0L17 8M14 19H8m6 0-2-2m2 2-2 2M17 8l-3 .2M17 8l.9-2.9M5.6 12l2.8 1M5.6 12 5 15"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
+  <symbol id="i-data" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path class="icon-fill" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path class="icon-fill" d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></symbol>
+</svg>
 
-    <!-- Navigation -->
-    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
-        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#" class="font-serif text-2xl font-bold text-deep-mauve tracking-tight">Sanskriti.</a>
-            <div class="hidden md:flex space-x-8 text-sm font-medium text-charcoal/80">
-                <a href="#about" class="hover:text-deep-mauve transition-colors">About</a>
-                <a href="#philosophy" class="hover:text-deep-mauve transition-colors">Philosophy</a>
-                <a href="#work" class="hover:text-deep-mauve transition-colors">Work</a>
-                <a href="#contact" class="hover:text-deep-mauve transition-colors">Contact</a>
-            </div>
-            <button class="md:hidden text-deep-mauve text-xl" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
-                <i class="fas fa-bars"></i>
-            </button>
+<a class="skip" href="#main">Skip to content</a>
+<div id="petals" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <nav class="wrap nav-inner" aria-label="Main">
+    <a href="#top" class="logo" aria-label="Sanskriti Acharya, back to top">Sanskriti<span>.</span></a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">
+      <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+      <span class="sr-only">Menu</span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#bugs">Bugs I found</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#process">How I test</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="btn btn-primary" href="Sanskriti_Acharya_QA_Resume.pdf" download>Resume</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="pill"><span class="dot" aria-hidden="true"></span> QA Engineer · Open to junior QA roles</p>
+          <h1 id="hero-title">I find the <em>bugs</em> so users don't have to.</h1>
+          <p class="lede">
+            Hi, I'm <strong>Sanskriti Acharya</strong>, a manual and exploratory QA engineer.
+            I go after the hard bugs: payments, permissions, and what breaks when two things happen at once.
+            Now QA Intern at <strong>Avenue Ticketing</strong>, a US event-ticketing startup, and learning
+            test automation with Playwright.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="Sanskriti_Acharya_QA_Resume.pdf" download>
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download resume
+            </a>
+            <a class="btn btn-ghost" href="#bugs">See bugs I've found
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
         </div>
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-blush-cream/95 backdrop-blur-md border-b border-dusty-rose/20 p-4 flex flex-col space-y-4 text-center shadow-lg">
-            <a href="#about" class="block text-charcoal hover:text-deep-mauve">About</a>
-            <a href="#philosophy" class="block text-charcoal hover:text-deep-mauve">Philosophy</a>
-            <a href="#work" class="block text-charcoal hover:text-deep-mauve">Work</a>
-            <a href="#contact" class="block text-charcoal hover:text-deep-mauve">Contact</a>
+        <div class="hero-media">
+          <div class="portrait">
+            <img src="assets/sanskriti.webp" width="600" height="600" alt="Portrait of Sanskriti Acharya" fetchpriority="high">
+            <div class="badge">
+              <span class="dot" aria-hidden="true"></span>
+              <div><small>Status</small><b>Open to work</b></div>
+            </div>
+          </div>
         </div>
-    </nav>
+      </div>
 
-    <!-- Hero Section -->
-    <section id="about" class="min-h-screen flex items-center justify-center pt-20 px-6 relative z-10">
-        <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-            <div class="order-2 md:order-1 space-y-6 text-center md:text-left">
-                <div class="inline-block px-4 py-1.5 rounded-full bg-white/60 border border-dusty-rose/30 text-deep-mauve text-xs font-semibold tracking-wider uppercase mb-2">
-                    Quality Assurance
-                </div>
-                <h1 class="font-serif text-5xl md:text-7xl font-bold text-charcoal leading-tight">
-                    I find the <span class="text-transparent bg-clip-text bg-gradient-to-r from-deep-mauve to-dusty-rose">bugs</span> so users don't have to.
-                </h1>
-                <p class="text-lg text-charcoal/70 leading-relaxed max-w-lg mx-auto md:mx-0">
-                    Hi, I'm <strong>Sanskriti Acharya</strong>. I'm a final year IT student with a passion for clean data, reliable systems, and the tiny details that make software great.
-                </p>
-                <div class="flex flex-wrap gap-4 justify-center md:justify-start pt-4">
-                    <a href="#work" class="px-8 py-3 bg-deep-mauve text-white rounded-full font-medium hover:bg-opacity-90 transition-all shadow-[0_10px_15px_-3px_rgba(155,107,125,0.2)] hover:shadow-[0_10px_15px_-3px_rgba(155,107,125,0.4)]">
-                        View My Work
-                    </a>
-                    <a href="https://github.com/SanskritiAcharya" target="_blank" class="px-8 py-3 bg-white text-deep-mauve border border-deep-mauve/20 rounded-full font-medium hover:bg-dusty-rose/10 transition-all">
-                        <i class="fab fa-github mr-2"></i> GitHub
-                    </a>
-                </div>
-            </div>
-            
-            <!-- Profile Image Area -->
-            <div class="order-1 md:order-2 flex justify-center relative">
-                <div class="relative w-64 h-64 md:w-80 md:h-80">
-                    <!-- Decorative circles behind -->
-                    <div class="absolute inset-0 bg-dusty-rose/20 rounded-full blur-3xl transform translate-x-4 translate-y-4"></div>
-                    <div class="absolute inset-0 bg-gradient-to-br from-deep-mauve/10 to-dusty-rose/10 rounded-full animate-pulse"></div>
-                    
-                    <!-- Image Container -->
-                    <div class="relative w-full h-full rounded-full overflow-hidden border-4 border-white shadow-2xl">
-                        <!-- 
-                           NOTE: Replace the src below with the actual path to her image.
-                           Example: src="/mnt/kimi/upload/image.png" 
-                           Currently using a placeholder that fits the aesthetic.
-                        -->
-                        <img src="/image.png" 
-                             alt="Sanskriti Acharya" 
-                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
-                    </div>
-                    
-                    <!-- Floating Badge -->
-                    <!-- <div class="absolute -bottom-4 -right-4 bg-white p-4 rounded-2xl shadow-xl border border-dusty-rose/20 animate-bounce" style="animation-duration: 3s;">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">
-                                <i class="fas fa-check"></i>
-                            </div>
-                            <div>
-                                <p class="text-xs text-gray-500 font-semibold uppercase">Status</p>
-                                <p class="text-sm font-bold text-charcoal">Open to Work</p>
-                            </div>
-                        </div>
-                    </div> -->
-                                <!-- Redesigned Floating Badge -->
-                    <div class="absolute -bottom-2 -right-2 md:bottom-4 md:right-[-20px] bg-white/90 backdrop-blur-sm px-5 py-3 rounded-2xl shadow-lg border border-dusty-rose/20">
-                        <div class="flex items-center gap-3">
-                            <span class="relative flex h-3 w-3">
-                              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                              <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
-                            </span>
-                            <div>
-                                <p class="text-xs text-gray-500 font-medium uppercase tracking-wide">Status</p>
-                                <p class="text-sm font-bold text-charcoal">Open to Work</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <ul class="stats" aria-label="At Avenue Ticketing, since September 2026">
+        <li class="stat"><b>120+</b><span>pull requests tested</span></li>
+        <li class="stat"><b>800+</b><span>test cases written</span></li>
+        <li class="stat"><b>50+</b><span>defects reported</span></li>
+        <li class="stat"><b>7</b><span>repos: API, web, admin, iOS</span></li>
+        <li class="stats-note">At Avenue Ticketing, Sep 2026 to now.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Currently -->
+  <section class="section" style="padding-top:24px" aria-labelledby="now-title">
+    <div class="wrap">
+      <div class="now reveal">
+        <div>
+          <h2 id="now-title">Currently Blooming 🌸</h2>
+          <p>A quick snapshot of where I'm at right now.</p>
         </div>
-    </section>
+        <ul class="now-list">
+          <li><span aria-hidden="true">🎟️</span><small>Working</small><b>QA Intern at Avenue Ticketing</b></li>
+          <li><span aria-hidden="true">🌱</span><small>Learning</small><b>Playwright + TypeScript automation</b></li>
+          <li><span aria-hidden="true">🎓</span><small>Studying</small><b>BSc IT, King's College · GPA 4.0</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-    <!-- Philosophy Section -->
-    <section id="philosophy" class="py-20 px-6 relative z-10">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="font-serif text-4xl md:text-5xl font-bold text-charcoal mb-4">How I Think</h2>
-                <p class="text-charcoal/60 max-w-2xl mx-auto">It's not just about the tools. It's about the approach.</p>
-            </div>
+  <!-- Bug spotlight -->
+  <section class="section" id="bugs" aria-labelledby="bugs-title" style="padding-top:24px">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-bug"/></svg> Bug spotlight</span>
+        <h2 id="bugs-title">A few bugs I'm proud of</h2>
+        <p>Written the way I write them at work: what I did, what should have happened, and what actually happened.</p>
+      </div>
 
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- Card 1 -->
-                <div class="glass-card p-8 rounded-3xl hover-lift group cursor-default">
-                    <div class="w-14 h-14 bg-dusty-rose/20 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
-                        🔍
-                    </div>
-                    <h3 class="font-serif text-2xl font-bold text-charcoal mb-3">The Validator</h3>
-                    <p class="text-charcoal/70 leading-relaxed">
-                        I don't just test code; I test assumptions. I love diving deep to find the edge cases others miss.
-                    </p>
-                </div>
+      <div class="bugs">
+        <article class="bug lift reveal">
+          <div class="bug-top"><span>AVENUE · CONCURRENCY</span><span class="sev">High</span></div>
+          <div class="bug-body">
+            <h3>A promo code worked one time too many</h3>
+            <dl>
+              <div><dt>Steps</dt><dd>Take a promo code with one use left. Buy a ticket with it on the web app and on the iOS app at the same moment.</dd></div>
+              <div><dt>Expected</dt><dd>One order gets the discount. The other is told the code is used up.</dd></div>
+              <div><dt>Actual</dt><dd>Both orders got the discount, so the code went past its usage limit.</dd></div>
+            </dl>
+            <p class="bug-foot"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Reported with steps to reproduce, then retested the server-side fix.</p>
+          </div>
+        </article>
 
-                <!-- Card 2 -->
-                <div class="glass-card p-8 rounded-3xl hover-lift group cursor-default">
-                    <div class="w-14 h-14 bg-deep-mauve/10 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
-                        ⠾
-                    </div>
-                    <h3 class="font-serif text-2xl font-bold text-charcoal mb-3">The Pattern-Seeker</h3>
-                    <p class="text-charcoal/70 leading-relaxed">
-                        Data tells stories. Whether it's cleaning messy datasets or analyzing user behavior, I find the signal in the noise.
-                    </p>
-                </div>
+        <article class="bug lift reveal">
+          <div class="bug-top"><span>TS-BUG-01 · TOOLSHOP</span><span class="sev">High</span></div>
+          <div class="bug-body">
+            <h3>"Payment was successful", but there's no order</h3>
+            <dl>
+              <div><dt>Steps</dt><dd>Check out with a real address (Durbar Marg, Kathmandu), choose Cash on Delivery and confirm.</dd></div>
+              <div><dt>Expected</dt><dd>The order is placed, or the shopper sees what to fix.</dd></div>
+              <div><dt>Actual</dt><dd>The API rejects the order with a 422 that never reaches the page. The screen keeps saying "Payment was successful" and every click does nothing.</dd></div>
+            </dl>
+            <p class="bug-foot"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Found in DevTools › Network. Covered by a regression test.</p>
+          </div>
+        </article>
 
-                <!-- Card 3 -->
-                <div class="glass-card p-8 rounded-3xl hover-lift group cursor-default">
-                    <div class="w-14 h-14 bg-rose-100 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
-                        🛠️
-                    </div>
-                    <h3 class="font-serif text-2xl font-bold text-charcoal mb-3">The Builder</h3>
-                    <p class="text-charcoal/70 leading-relaxed">
-                        From Appian to web scraping tools, I build things that work. Reliable, tested, and user-focused applications.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+        <article class="bug lift reveal">
+          <div class="bug-top"><span>TS-BUG-04 · TOOLSHOP</span><span class="sev">High</span></div>
+          <div class="bug-body">
+            <h3>The form undid what the shopper typed</h3>
+            <dl>
+              <div><dt>Steps</dt><dd>Enter a postcode and house number, then correct the auto-filled street and city to the real ones. Wait two seconds.</dd></div>
+              <div><dt>Expected</dt><dd>The address the shopper typed stays.</dd></div>
+              <div><dt>Actual</dt><dd>A second, late lookup overwrites it with made-up values, and the order is saved with the wrong address.</dd></div>
+            </dl>
+            <p class="bug-foot"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Found because a test kept passing when it shouldn't have.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-    <!-- Currently Section -->
-    <section class="py-12 px-6 relative z-10">
-        <div class="max-w-4xl mx-auto bg-white/50 border border-dusty-rose/20 rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
+  <!-- Experience -->
+  <section class="section" id="experience" aria-labelledby="exp-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Experience</span>
+        <h2 id="exp-title">Where I've tested</h2>
+        <p>A live ticketing platform with real buyers and organizers, and a WordPress product before that.</p>
+      </div>
+
+      <ol class="timeline">
+        <li class="role current reveal">
+          <div class="role-head">
             <div>
-                <h3 class="font-serif text-3xl font-bold text-charcoal mb-2">Currently Blooming 🌸</h3>
-                <p class="text-charcoal/60">A quick snapshot of where I'm at right now.</p>
+              <h3>Quality Assurance Intern</h3>
+              <p class="org">Avenue Ticketing Inc. <span class="meta">· US-based event-ticketing startup · Remote</span></p>
             </div>
-            <div class="flex flex-col gap-4 w-full md:w-auto">
-                <div class="flex items-center gap-4 bg-white px-6 py-3 rounded-xl shadow-sm border border-dusty-rose/10">
-                    <span class="text-2xl">🌱</span>
-                    <div>
-                        <p class="text-xs text-gray-500 uppercase font-bold">Learning</p>
-                        <p class="font-medium text-charcoal">Automated testing with Selenium</p>
-                    </div>
-                </div>
-                    <div class="flex items-center gap-4 bg-white px-6 py-3 rounded-xl shadow-sm border border-dusty-rose/10">
-                    <span class="text-2xl">👩‍💻</span>
-                    <div>
-                        <p class="text-xs text-gray-500 uppercase font-bold">Previously</p>
-                        <p class="font-medium text-charcoal">SWE Intern at <a href ="https://outside.studio/" target="_blank" style="font-style:unset; color:#9B6B7D;">Outside</a></p>        
-                    </div>
-                </div>
-                             <!-- <div class="flex items-center gap-4 bg-white px-6 py-3 rounded-xl shadow-sm border border-dusty-rose/10"> -->
-                    <!-- <span class="text-2xl">Download</span> -->
-                    <div><a href="SanskritiAcharya_CV_QA.pdf" download class="px-8 py-3 bg-white text-deep-mauve border border-deep-mauve/20 rounded-full font-medium hover:bg-dusty-rose/10 transition-all flex items-center justify-center gap-2">
-                        <i class="fas fa-download"></i> Download My Resume
-                    </a>
-                    </div>
-                </div>
+            <span class="when">Sep 2026 – Present</span>
+          </div>
+          <p class="role-summary">One of two QAs on a live, two-sided platform where event organizers sell tickets and fans buy them.</p>
+          <ul>
+            <li>Tested 120+ pull requests covering 60+ features across 7 repos: the backend API, customer and organizer web apps, the admin tool and the iOS apps.</li>
+            <li>Wrote 800+ test cases with AI assistance and reported 50+ defects, each with clear steps to reproduce.</li>
+            <li>Tested payments end to end in Stripe test mode: cards, 3-D Secure, Klarna, Cash App, Google Pay, refunds and store credit.</li>
+            <li>Found access-control and session bugs, and a promo-code race condition by buying on web and mobile at the same time.</li>
+            <li>Covered checkout, ticket transfers, seat maps and SMS campaigns. Checked what the server actually stored with Postman, Chrome DevTools, Railway logs and read-only SQL.</li>
+            <li>Tested iOS builds on TestFlight, including Apple Wallet passes.</li>
+            <li>Built an AI-assisted QA workflow with Claude Code and Antigravity that turns a pull request into a test plan.</li>
+          </ul>
+          <ul class="tags" aria-label="Tools used">
+            <li>Postman</li><li>Chrome DevTools</li><li>Stripe test mode</li><li>Railway logs</li><li>SQL (read-only)</li><li>TestFlight</li><li>Apple Wallet</li><li>Claude Code</li><li>Antigravity</li>
+          </ul>
+        </li>
 
+        <li class="role reveal">
+          <div class="role-head">
+            <div>
+              <h3>Software Engineer Intern</h3>
+              <p class="org"><a href="https://outside.studio/" class="text-link" style="padding:0">Outside</a> <span class="meta">· Kathmandu, Nepal</span></p>
             </div>
+            <span class="when">Apr – Jun 2026</span>
+          </div>
+          <p class="role-summary">Developed and tested <a class="text-link" href="https://github.com/Arjabi04/Appian-A">Appian</a>, a full-stack WordPress application.</p>
+          <ul>
+            <li>Ran end-to-end manual and functional testing across frontend and backend features.</li>
+            <li>Designed test scenarios, wrote defect reports, and checked fixes with developers and designers.</li>
+            <li>Took part in Agile ceremonies: sprint planning, stand-ups, reviews and retrospectives.</li>
+          </ul>
+          <ul class="tags" aria-label="Tools used">
+            <li>WordPress</li><li>PHP</li><li>Manual testing</li><li>Functional testing</li><li>Agile</li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="edu">
+        <div class="mini reveal">
+          <div class="ic" aria-hidden="true"><svg class="icon"><use href="#i-cap"/></svg></div>
+          <div>
+            <h3>BSc Information Technology</h3>
+            <p>King's College, Kathmandu · GPA 4.0 · Expected 2027</p>
+          </div>
         </div>
-    </section>
-
-    <!-- Work Section -->
-    <section id="work" class="py-20 px-6 relative z-10 bg-white/30">
-        <div class="max-w-6xl mx-auto">
-            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
-                <div>
-                    <h2 class="font-serif text-4xl md:text-5xl font-bold text-charcoal mb-4">Featured Work</h2>
-                    <p class="text-charcoal/60 max-w-xl">A selection of projects where I got my hands dirty with data, code, and quality assurance.</p>
-                </div>
-                <a href="https://github.com/SanskritiAcharya" target="_blank" class="text-deep-mauve font-medium hover:underline flex items-center gap-2">
-                    View all on GitHub <i class="fas fa-arrow-right text-sm"></i>
-                </a>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                
-                <!-- Project 1 -->
-                <article class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-dusty-rose/10">
-                    <div class="h-48 bg-gradient-to-br from-green-50 to-emerald-100 flex items-center justify-center relative overflow-hidden">
-                        <i class="fab fa-wordpress text-6xl text-emerald-300/50 group-hover:scale-110 transition-transform duration-500"></i>
-                        <div class="absolute top-4 right-4 bg-white/80 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-emerald-700">
-                            QA & Dev
-                        </div>
-                    </div>
-                    <div class="p-8">
-                        <h3 class="font-serif text-2xl font-bold text-charcoal mb-2 group-hover:text-deep-mauve transition-colors">Appian</h3>
-                        <p class="text-sm text-gray-500 mb-4">Manual & Functional Testing</p>
-                        <p class="text-charcoal/70 mb-6 line-clamp-3">
-                            Supported project delivery by coordinating content integration, feature testing, and issue tracking while collaborating closely with developers and designers throughout the development lifecycle.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="px-3 py-1 bg-gray-100 text-gray-600 text-xs rounded-full">WordPress</span>
-                            <span class="px-3 py-1 bg-gray-100 text-gray-600 text-xs rounded-full">PHP</span>
-                            <span class="px-3 py-1 bg-gray-100 text-gray-600 text-xs rounded-full">Manual Testing</span>
-                        </div>
-                        <a href="https://github.com/Arjabi04/Appian-A" target="_blank" class="inline-flex items-center text-deep-mauve font-medium hover:gap-2 transition-all">
-                            View Project <i class="fas fa-external-link-alt ml-2 text-xs"></i>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Project 2 -->
-                <article class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-dusty-rose/10">
-                    <div class="h-48 bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center relative overflow-hidden">
-                        <i class="fas fa-mobile-alt text-6xl text-indigo-300/50 group-hover:scale-110 transition-transform duration-500"></i>
-                        <div class="absolute top-4 right-4 bg-white/80 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-indigo-700">
-                            Mobile QA
-                        </div>
-                    </div>
-                    <div class="p-8">
-                        <h3 class="font-serif text-2xl font-bold text-charcoal mb-2 group-hover:text-deep-mauve transition-colors">Artha</h3>
-                        <p class="text-sm text-gray-500 mb-4">Mobile Application Testing</p>
-                        <p class="text-charcoal/70 mb-6 line-clamp-3">
-                            Executed functional testing for expense tracking, earnings management, chatbot functionality, and financial reporting features while validating backend data consistency and reporting defects during development.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="px-3 py-1 bg-gray-100 text-gray-600 text-xs rounded-full">React Native</span>
-                            <span class="px-3 py-1 bg-gray-100 text-gray-600 text-xs rounded-full">Supabase</span>
-                            <span class="px-3 py-1 bg-gray-100 text-gray-600 text-xs rounded-full">PostgreSQL</span>
-                        </div>
-                        <a href="https://github.com/SanskritiAcharya/Artha" target="_blank" class="inline-flex items-center text-deep-mauve font-medium hover:gap-2 transition-all">
-                            View Project <i class="fas fa-external-link-alt ml-2 text-xs"></i>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Project 3 -->
-                <article class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-dusty-rose/10">
-                    <div class="h-48 bg-gradient-to-br from-purple-50 to-pink-100 flex items-center justify-center relative overflow-hidden">
-                        <i class="fas fa-spider text-6xl text-purple-300/50 group-hover:scale-110 transition-transform duration-500"></i>
-                        <div class="absolute top-4 right-4 bg-white/80 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-purple-700">
-                            QA Automation
-                        </div>
-                    </div>
-                    <div class="p-8">
-                        <h3 class="font-serif text-2xl font-bold text-charcoal mb-2 group-hover:text-deep-mauve transition-colors">Web Scraped Data QA</h3>
-                        <p class="text-sm text-gray-500 mb-4">Validation Pipeline</p>
-                        <p class="text-charcoal/70 mb-6 line-clamp-3">
-                            Built a pipeline to validate the integrity of scraped data. Automated checks for consistency, completeness, and accuracy across different data sources.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="px-3 py-1 bg-gray-100 text-gray-600 text-xs rounded-full">Python</span>
-                            <span class="px-3 py-1 bg-gray-100 text-gray-600 text-xs rounded-full">BeautifulSoup</span>
-                            <span class="px-3 py-1 bg-gray-100 text-gray-600 text-xs rounded-full">Automation</span>
-                        </div>
-                        <a href="https://github.com/SanskritiAcharya/web-scraped-data-qa" target="_blank" class="inline-flex items-center text-deep-mauve font-medium hover:gap-2 transition-all">
-                            View Project <i class="fas fa-external-link-alt ml-2 text-xs"></i>
-                        </a>
-                    </div>
-                </article>
-
-            </div>
+        <div class="mini reveal">
+          <div class="ic" aria-hidden="true"><svg class="icon"><use href="#i-award"/></svg></div>
+          <div>
+            <h3>Chairman's Choice Award</h3>
+            <p>DAV Codefest 2025, a 48-hour hackathon · Jul 2025</p>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-20 px-6 relative z-10">
-        <div class="max-w-3xl mx-auto text-center">
-            <h2 class="font-serif text-4xl md:text-5xl font-bold text-charcoal mb-6">Let's Talk</h2>
-            <p class="text-lg text-charcoal/70 mb-10">
-                Have a project that needs careful eyes? Or just want to chat about data quality, QA processes, or the best momos in Kathmandu?
-            </p>
-            
-            <div class="flex flex-col sm:flex-row justify-center gap-4 mb-12">
-                <a href="https://mail.google.com/mail/?view=cm&to=sanskriti.acharyaaa27@gmail.com" target="_blank" class="px-8 py-4 bg-deep-mauve text-white rounded-full font-medium hover:bg-opacity-90 transition-all shadow-[0_10px_15px_-3px_rgba(155,107,125,0.2)] flex items-center justify-center gap-3">
-                    <i class="fas fa-envelope"></i> Send an Email
-                </a>
-                <a href="https://www.linkedin.com/in/sanskriti-acharya-480721276/" target="_blank" class="px-8 py-4 bg-white text-deep-mauve border border-deep-mauve/20 rounded-full font-medium hover:bg-dusty-rose/10 transition-all flex items-center justify-center gap-3">
-                    <i class="fab fa-linkedin"></i> Connect on LinkedIn
-                </a>
-            </div>
+  <!-- Process -->
+  <section class="section" id="process" aria-labelledby="process-title" style="background:rgba(255,255,255,.35)">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">How I test</span>
+        <h2 id="process-title">From pull request to "fixed"</h2>
+        <p>The same four steps every time, whether it's a one-line fix or a new checkout.</p>
+      </div>
+      <ol class="steps">
+        <li class="step lift reveal">
+          <div class="ic" aria-hidden="true"><svg class="icon"><use href="#i-list"/></svg></div>
+          <span class="step-n">01</span>
+          <h3>Design the tests</h3>
+          <p>Read the change, ask what it could break, and write test cases for the happy path, the edges and the boundaries.</p>
+        </li>
+        <li class="step lift reveal">
+          <div class="ic" aria-hidden="true"><svg class="icon"><use href="#i-search"/></svg></div>
+          <span class="step-n">02</span>
+          <h3>Explore</h3>
+          <p>Go off-script: the wrong role, an expired session, a slow network, a refund halfway through, two devices at once.</p>
+        </li>
+        <li class="step lift reveal">
+          <div class="ic" aria-hidden="true"><svg class="icon"><use href="#i-bug"/></svg></div>
+          <span class="step-n">03</span>
+          <h3>Report it clearly</h3>
+          <p>Steps to reproduce, expected and actual, screenshots, and the API response or log line that proves it.</p>
+        </li>
+        <li class="step lift reveal">
+          <div class="ic" aria-hidden="true"><svg class="icon"><use href="#i-retest"/></svg></div>
+          <span class="step-n">04</span>
+          <h3>Retest the fix</h3>
+          <p>Confirm the fix on staging, then check the features around it so the fix didn't break something else.</p>
+        </li>
+      </ol>
+      <p class="ai-note reveal"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>
+        <span><strong>Where AI helps:</strong> my Claude Code and Antigravity workflow drafts a test plan from each pull request. I review and extend it with what I know about the product, then test.</span>
+      </p>
+    </div>
+  </section>
 
-            <div class="flex justify-center gap-6 text-2xl text-charcoal/40">
-                <a href="https://github.com/SanskritiAcharya" target="_blank" class="hover:text-deep-mauve transition-colors"><i class="fab fa-github"></i></a>
-                <a href="#" class="hover:text-deep-mauve transition-colors"><i class="fab fa-twitter"></i></a>
-                <a href="#" class="hover:text-deep-mauve transition-colors"><i class="fab fa-instagram"></i></a>
-            </div>
+  <!-- Projects -->
+  <section class="section" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Projects</span>
+        <h2 id="projects-title">Featured work</h2>
+        <p>Where I practise outside of work, including my first real step into test automation.</p>
+      </div>
+
+      <article class="feature reveal" aria-labelledby="toolshop-title">
+        <div class="feature-text">
+          <span class="learning-flag"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg> Learning project · Automation</span>
+          <h3 id="toolshop-title">Toolshop QA Automation</h3>
+          <p class="feature-sub">Playwright · TypeScript · GitHub Actions</p>
+          <p class="desc">
+            I built this to learn automation properly. It tests <a class="text-link" style="padding:0" href="https://practicesoftwaretesting.com">practicesoftwaretesting.com</a>, a public practice shop:
+            API checks, UI tests, a full checkout for all 5 payment methods, and accessibility scans across Chrome, Firefox, Safari and mobile.
+            Then I did what I do at work and went bug hunting.
+          </p>
+          <div class="found">
+            <h4>4 real bugs, documented</h4>
+            <ol>
+              <li><code>BUG-01</code><span>Checkout fails silently after a 422 from the API.</span></li>
+              <li><code>BUG-02</code><span>Real addresses are refused. Only made-up placeholder ones pass.</span></li>
+              <li><code>BUG-03</code><span>The show-password button has no accessible name.</span></li>
+              <li><code>BUG-04</code><span>The address the shopper types gets overwritten by a late lookup.</span></li>
+            </ol>
+          </div>
+          <ul class="feature-facts">
+            <li><b>54</b> tests</li>
+            <li><b>6</b> projects: API, 3 desktop browsers, 2 phones</li>
+            <li>Runs on every push</li>
+          </ul>
+          <div class="feature-links">
+            <a class="btn btn-primary" href="https://github.com/SanskritiAcharya/qa-automation-toolshop">
+              <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> View the repo
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/SanskritiAcharya/qa-automation-toolshop/blob/main/docs/BUG_REPORTS.md">Read the bug reports</a>
+          </div>
         </div>
-    </section>
+        <div class="feature-media">
+          <figure class="shot">
+            <img src="assets/TS-BUG-01-2-stuck-after-confirm.webp" width="960" height="600" loading="lazy" decoding="async"
+                 alt="Toolshop payment step showing a green 'Payment was successful' message above the Confirm button, even though the order was rejected.">
+            <figcaption><b>BUG-01</b> · Says "successful". The API said 422.</figcaption>
+          </figure>
+          <div class="shot-pair">
+            <figure class="shot">
+              <img src="assets/TS-BUG-04-1-typed-real-address.webp" width="960" height="540" loading="lazy" decoding="async"
+                   alt="Billing form right after typing a real address: Durbar Marg, Kathmandu, Bagmati.">
+              <figcaption><b>BUG-04</b> · Typed</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="assets/TS-BUG-04-2-overwritten-2s-later.webp" width="960" height="540" loading="lazy" decoding="async"
+                   alt="The same billing form two seconds later, overwritten with Gorczany Terrace, Ritaville, Rhode Island.">
+              <figcaption><b>BUG-04</b> · 2 seconds later</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
 
-    <!-- Footer -->
-    <footer class="py-8 text-center text-charcoal/40 text-sm relative z-10 border-t border-dusty-rose/10">
-        <p>&copy; 2026 Sanskriti Acharya. Crafted with 💗 & ☕</p>
-    </footer>
+      <div class="grid-projects">
+        <article class="proj lift reveal">
+          <div class="proj-top"><div class="ic tint-green" aria-hidden="true"><svg class="icon"><use href="#i-recycle"/></svg></div><span class="kind">QA &amp; Dev</span></div>
+          <h3>ReLoop</h3>
+          <p class="sub">Waste management application</p>
+          <p class="desc">Walked through the app's workflows to make sure they behave correctly. Checked REST API responses against the expected data contracts and verified the database records behind them.</p>
+          <ul class="tags"><li>API testing</li><li>Data validation</li></ul>
+          <a class="text-link" href="https://github.com/Kriii1ii/ReLoop">View project <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">: ReLoop on GitHub</span></a>
+        </article>
 
-    <script>
-        // Generate Petals
-        const petalsContainer = document.getElementById('petals-container');
-        const petalCount = 15; // Number of petals
+        <article class="proj lift reveal">
+          <div class="proj-top"><div class="ic tint-blue" aria-hidden="true"><svg class="icon"><use href="#i-phone"/></svg></div><span class="kind">Mobile QA</span></div>
+          <h3>Artha</h3>
+          <p class="sub">Personal finance mobile app</p>
+          <p class="desc">Functional testing of expense tracking, earnings, the chatbot and financial reports, checking that the backend data matched what the app showed and reporting defects during development.</p>
+          <ul class="tags"><li>React Native</li><li>Supabase</li><li>PostgreSQL</li></ul>
+          <a class="text-link" href="https://github.com/SanskritiAcharya/Artha">View project <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">: Artha on GitHub</span></a>
+        </article>
 
-        for (let i = 0; i < petalCount; i++) {
-            const petal = document.createElement('div');
-            petal.classList.add('petal');
-            
-            // Randomize petal appearance
-            const size = Math.random() * 20 + 10; // 10px to 30px
-            const left = Math.random() * 100; // 0% to 100%
-            const duration = Math.random() * 10 + 10; // 10s to 20s
-            const delay = Math.random() * 10; // 0s to 10s
-            
-            petal.style.width = `${size}px`;
-            petal.style.height = `${size}px`;
-            petal.style.left = `${left}%`;
-            petal.style.animationDuration = `${duration}s, 3s`; // fall duration, sway duration
-            petal.style.animationDelay = `${delay}s, 0s`;
-            
-            // SVG Petal
-            petal.innerHTML = `
-                <svg viewBox="0 0 24 24" fill="#E8B4B8" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill-opacity="0.6"/>
-                </svg>
-            `;
-            
-            petalsContainer.appendChild(petal);
-        }
+        <article class="proj lift reveal">
+          <div class="proj-top"><div class="ic tint-purple" aria-hidden="true"><svg class="icon"><use href="#i-data"/></svg></div><span class="kind">Data QA</span></div>
+          <h3>Web Scraped Data QA</h3>
+          <p class="sub">Validation scripts</p>
+          <p class="desc">Python scripts that check scraped data for missing values, duplicate records and formatting problems, replacing a slow manual review.</p>
+          <ul class="tags"><li>Python</li><li>Pandas</li><li>Data validation</li></ul>
+          <a class="text-link" href="https://github.com/SanskritiAcharya/web-scraped-data-qa">View project <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">: Web Scraped Data QA on GitHub</span></a>
+        </article>
 
-        // Navbar scroll effect
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('bg-white/80', 'backdrop-blur-md', 'shadow-sm');
-            } else {
-                navbar.classList.remove('bg-white/80', 'backdrop-blur-md', 'shadow-sm');
-            }
-        });
-    </script>
+        <article class="proj lift reveal">
+          <div class="proj-top"><div class="ic tint-amber" aria-hidden="true"><svg class="icon"><use href="#i-chart"/></svg></div><span class="kind">Data Analysis</span></div>
+          <h3>E-commerce Analysis</h3>
+          <p class="sub">Data cleaning &amp; visualization</p>
+          <p class="desc">Worked with large datasets to verify that prediction outputs were correct, and checked each preprocessing step so the model got accurate inputs.</p>
+          <ul class="tags"><li>Python</li><li>Pandas</li><li>Data verification</li></ul>
+          <a class="text-link" href="https://github.com/SanskritiAcharya/ecommerce-analysis">View project <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">: E-commerce Analysis on GitHub</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="section" id="skills" aria-labelledby="skills-title" style="background:rgba(255,255,255,.35)">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Skills</span>
+        <h2 id="skills-title">What I bring</h2>
+        <p>Grouped by what I use them for.</p>
+      </div>
+      <div class="skills">
+        <div class="skill reveal">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg> Testing</h3>
+          <ul class="tags"><li>Exploratory</li><li>Manual &amp; functional</li><li>Regression</li><li>Smoke &amp; E2E</li><li>Test case design</li><li>Bug reporting</li><li>Payments</li><li>Access control &amp; sessions</li><li>Concurrency</li><li>Cross-browser</li><li>Accessibility</li></ul>
+        </div>
+        <div class="skill reveal">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-api"/></svg> API &amp; data</h3>
+          <ul class="tags"><li>Postman</li><li>Chrome DevTools</li><li>cURL</li><li>REST &amp; JSON</li><li>HTTP status codes</li><li>SQL / PostgreSQL</li><li>Railway logs</li></ul>
+        </div>
+        <div class="skill reveal">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> Mobile</h3>
+          <ul class="tags"><li>iOS on TestFlight</li><li>Real-device testing</li><li>Apple Wallet passes</li><li>Xcode Simulator</li><li>Mobile web</li></ul>
+        </div>
+        <div class="skill learning reveal">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Automation <span class="chip" style="font-family:var(--sans)">learning</span></h3>
+          <p class="note">What I'm learning now, with the Toolshop project as proof.</p>
+          <ul class="tags"><li>Playwright</li><li>TypeScript</li><li>GitHub Actions</li><li>axe-core</li></ul>
+        </div>
+        <div class="skill reveal">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-tool"/></svg> Tools &amp; ways of working</h3>
+          <ul class="tags"><li>Stripe test mode</li><li>GitHub</li><li>Jira</li><li>Claude Code</li><li>Antigravity</li><li>Agile / Scrum</li><li>JavaScript</li><li>Python</li></ul>
+        </div>
+        <div class="skill reveal">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> Languages</h3>
+          <ul class="tags"><li>Nepali (native)</li><li>English (fluent)</li><li>Hindi (fluent)</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="contact-card reveal">
+        <span class="eyebrow">Contact</span>
+        <h2 id="contact-title">Hiring a junior QA? Let's talk.</h2>
+        <p>I'm looking for a junior QA role where I can keep finding the hard bugs and grow into automation.</p>
+        <div class="contact-cta">
+          <a class="btn btn-primary" href="mailto:sanskriti.acharyaaa27@gmail.com?subject=QA%20role">
+            <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Email me
+          </a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/sanskriti-acharya/">
+            <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg> Connect on LinkedIn
+          </a>
+          <a class="btn btn-ghost" href="Sanskriti_Acharya_QA_Resume.pdf" download>
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Resume (PDF)
+          </a>
+        </div>
+        <p class="email-line"><a href="mailto:sanskriti.acharyaaa27@gmail.com">sanskriti.acharyaaa27@gmail.com</a></p>
+        <ul class="social">
+          <li><a href="https://github.com/SanskritiAcharya" aria-label="GitHub: SanskritiAcharya"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/in/sanskriti-acharya/" aria-label="LinkedIn: Sanskriti Acharya"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 Sanskriti Acharya · Crafted with 💗 &amp; ☕ in Kathmandu</p>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Petals: fewer than before, off for reduced motion
+  if (!reduce) {
+    const box = document.getElementById('petals');
+    const n = innerWidth < 700 ? 6 : 11;
+    const svg = '<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill-opacity=".6"/></svg>';
+    for (let i = 0; i < n; i++) {
+      const p = document.createElement('div');
+      const size = 10 + Math.random() * 16;
+      p.className = 'petal';
+      p.style.cssText = `width:${size}px;height:${size}px;left:${Math.random() * 100}%;animation-duration:${14 + Math.random() * 12}s,${3 + Math.random() * 2}s;animation-delay:-${Math.random() * 20}s,0s`;
+      p.innerHTML = svg;
+      box.appendChild(p);
+    }
+  }
+
+  // Nav: background on scroll, accessible mobile menu
+  const nav = document.getElementById('nav');
+  const btn = document.getElementById('menu-btn');
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 20);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  const setOpen = (open) => {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.querySelector('use').setAttribute('href', open ? '#i-close' : '#i-menu');
+  };
+  btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+  document.querySelectorAll('#nav-links a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); btn.focus(); } });
+
+  // Reveal on scroll
+  const items = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('in')); return; }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  items.forEach(el => io.observe(el));
+})();
+</script>
 </body>
 </html>

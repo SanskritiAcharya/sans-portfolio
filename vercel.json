@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    { "source": "/SanskritiAcharya_CV_QA.pdf", "destination": "/Sanskriti_Acharya_QA_Resume.pdf", "permanent": false },
+    { "source": "/sanskriti_CV_qa.pdf", "destination": "/Sanskriti_Acharya_QA_Resume.pdf", "permanent": false },
+    { "source": "/image.png", "destination": "/assets/sanskriti.webp", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+  ]
+}
