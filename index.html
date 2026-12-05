@@ -304,20 +304,23 @@ section { position: relative; z-index: 1; }
 .bug-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 22px; background: var(--pink); border-bottom: 1px dashed rgba(155,107,125,.35); font: 600 12px/1.3 var(--mono); color: var(--ink-deep); }
 .sev { padding: 3px 9px; border-radius: 999px; background: #fff; border: 1px solid rgba(155,107,125,.3); }
 .bug-body { padding: 22px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
-.bug-head { display: flex; align-items: center; gap: 14px; }
-.bug-ic { width: 44px; height: 44px; border-radius: 14px; background: var(--pink); color: var(--ink); display: grid; place-items: center; flex: none; }
-.bug-ic .icon { width: 22px; height: 22px; }
-.bug h3 { font-size: 21px; }
-.repro { font-size: 15px; color: var(--muted); display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: baseline; }
-.repro b { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-deep); }
-.cmp { display: grid; gap: 8px; }
-.cmp li { display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px; border-radius: 12px; font-size: 15px; font-weight: 500; line-height: 1.45; }
-.cmp .icon { width: 16px; height: 16px; margin-top: 3px; stroke-width: 2.5; }
-.cmp .ok { background: #EEF7F1; color: #24573A; }
-.cmp .bad { background: #FCEBEE; color: #8A2E48; }
-.bug-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-.proof { font: 600 12px var(--mono); color: var(--ink-deep); background: #FFF8F9; border: 1px solid rgba(155,107,125,.25); padding: 4px 9px; border-radius: 8px; white-space: nowrap; }
-.proof s { color: var(--muted); }
+.bug h3 { font-size: 22px; }
+.bug dl { margin: 0; display: grid; gap: 12px; font-size: 15.5px; }
+.bug dl > div { display: grid; grid-template-columns: 76px 1fr; gap: 10px; }
+@media (min-width: 961px) {
+  .bug dl { gap: 14px; }
+  .bug dl > div { display: block; }
+  .bug dt { line-height: 1.6; margin-bottom: 2px; }
+  .bug h3 { min-height: 2.3em; }
+}
+.bug dt { font: 600 11px/2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.bug dd { margin: 0; color: var(--muted); }
+.bug dl > div:nth-child(2) dt::before, .bug dl > div:nth-child(3) dt::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin: 0 6px 1px 0; vertical-align: middle; }
+.bug dl > div:nth-child(2) dt::before { background: #5FA67C; }
+.bug dl > div:nth-child(3) dt::before { background: #D9798F; }
+.bug dl > div:nth-child(3) dd { color: var(--charcoal); font-weight: 500; }
+.bug-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); display: flex; gap: 8px; align-items: flex-start; }
+.bug-foot .icon { color: #2F8F55; margin-top: 4px; }
 @media (max-width: 960px) { .bugs { grid-template-columns: 1fr; max-width: 640px; } }
 
 /* ---------- Projects ---------- */
@@ -652,37 +655,37 @@ footer { position: relative; z-index: 1; padding: 32px 0 calc(32px + env(safe-ar
         <article class="bug reveal">
           <div class="bug-top"><span>AVENUE · CONCURRENCY</span><span class="sev">High</span></div>
           <div class="bug-body">
-            <div class="bug-head"><span class="bug-ic" aria-hidden="true"><svg class="icon"><use href="#i-race"/></svg></span><h3>Promo code used past its&nbsp;limit</h3></div>
-            <p class="repro"><b>Repro</b> Same code, web and iOS, same&nbsp;moment.</p>
-            <ul class="cmp">
-              <li class="ok"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><span class="sr-only">Expected: </span>One order gets the&nbsp;discount</span></li>
-              <li class="bad"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span><span class="sr-only">Actual: </span>Both orders get&nbsp;it</span></li>
-            </ul>
-            <p class="bug-foot"><code class="proof">uses: 8 / 7</code><span>Fix&nbsp;retested</span></p>
+            <h3>Promo code used past its limit</h3>
+            <dl>
+              <div><dt>Steps</dt><dd>Promo code with one use left. Buy on web and iOS at the same&nbsp;moment.</dd></div>
+              <div><dt>Expected</dt><dd>One order gets the discount.</dd></div>
+              <div><dt>Actual</dt><dd>Both orders get it, so the code goes over its&nbsp;limit.</dd></div>
+            </dl>
+            <p class="bug-foot"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Reported, then retested the server fix.</p>
           </div>
         </article>
         <article class="bug reveal">
           <div class="bug-top"><span>TS-BUG-01 · TOOLSHOP</span><span class="sev">High</span></div>
           <div class="bug-body">
-            <div class="bug-head"><span class="bug-ic" aria-hidden="true"><svg class="icon"><use href="#i-card"/></svg></span><h3>Success message, no&nbsp;order</h3></div>
-            <p class="repro"><b>Repro</b> Real address, cash on delivery,&nbsp;Confirm.</p>
-            <ul class="cmp">
-              <li class="ok"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><span class="sr-only">Expected: </span>Order placed, or a clear&nbsp;error</span></li>
-              <li class="bad"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span><span class="sr-only">Actual: </span>Says "Payment was&nbsp;successful"</span></li>
-            </ul>
-            <p class="bug-foot"><code class="proof">POST /invoices → 422</code><span>Found in&nbsp;DevTools</span></p>
+            <h3>Success message, no order</h3>
+            <dl>
+              <div><dt>Steps</dt><dd>Check out with a real Kathmandu address and cash on&nbsp;delivery.</dd></div>
+              <div><dt>Expected</dt><dd>An order, or an error saying what's&nbsp;wrong.</dd></div>
+              <div><dt>Actual</dt><dd>The API says 422. The page says "Payment was&nbsp;successful".</dd></div>
+            </dl>
+            <p class="bug-foot"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Spotted in DevTools › Network.</p>
           </div>
         </article>
         <article class="bug reveal">
           <div class="bug-top"><span>TS-BUG-04 · TOOLSHOP</span><span class="sev">High</span></div>
           <div class="bug-body">
-            <div class="bug-head"><span class="bug-ic" aria-hidden="true"><svg class="icon"><use href="#i-doc"/></svg></span><h3>Typed address gets&nbsp;overwritten</h3></div>
-            <p class="repro"><b>Repro</b> Fix the auto-filled address, wait&nbsp;2s.</p>
-            <ul class="cmp">
-              <li class="ok"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><span class="sr-only">Expected: </span>Your address&nbsp;stays</span></li>
-              <li class="bad"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span><span class="sr-only">Actual: </span>A late lookup swaps in fake&nbsp;data</span></li>
-            </ul>
-            <p class="bug-foot"><code class="proof"><s>Durbar Marg</s> → Ritaville</code><span>Caught by a&nbsp;test</span></p>
+            <h3>Typed address gets overwritten</h3>
+            <dl>
+              <div><dt>Steps</dt><dd>Fix the auto-filled address to the real one, then wait two&nbsp;seconds.</dd></div>
+              <div><dt>Expected</dt><dd>The address you typed&nbsp;stays.</dd></div>
+              <div><dt>Actual</dt><dd>A late lookup swaps it back to fake&nbsp;data.</dd></div>
+            </dl>
+            <p class="bug-foot"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Caught by a test that passed when it shouldn't&nbsp;have.</p>
           </div>
         </article>
       </div>
